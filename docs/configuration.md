@@ -88,7 +88,7 @@ Preferences you do not want to retype go in `~/.deckrender/config.json`, kept se
 
 ```bash
 deckrender config set engine local
-deckrender config set office2html-path /opt/deckflow/office2html
+deckrender config set deck2html-path /opt/deckflow/deck2html
 deckrender config set profile web
 deckrender config set image-format webp
 deckrender config set width 2560
@@ -98,7 +98,7 @@ deckrender config unset width
 | Key            | Values                                      |
 | -------------- | ------------------------------------------- |
 | `engine`       | `local`, `cloud`, `auto`                    |
-| `office2html-path` | absolute/local executable path         |
+| `deck2html-path` | absolute/local executable path (`office2html-path` is still read when this is unset) |
 | `profile`      | `web`, `presentation`, `print`, `thumbnail` |
 | `format`       | `image`, `pdf`, `video`                     |
 | `image-format` | `png`, `jpg`, `webp`                        |
@@ -113,7 +113,7 @@ Precedence, lowest first:
 profile defaults  <  ~/.deckrender/config.json  <  command-line flags
 ```
 
-Engine selection additionally reads `DECKRENDER_ENGINE`, with precedence `--engine > environment > config > cloud`. Local executable overrides use `DECKRENDER_OFFICE2HTML_PATH` and `DECKRENDER_CHROMIUM_EXECUTABLE_PATH`; see [engines.md](engines.md).
+Engine selection additionally reads `DECKRENDER_ENGINE`, with precedence `--engine > environment > config > cloud`. Local executable overrides use `DECKRENDER_DECK2HTML_PATH` (or the former `DECKRENDER_OFFICE2HTML_PATH`) and `DECKRENDER_CHROMIUM_EXECUTABLE_PATH`; see [engines.md](engines.md).
 
 A stored default that a particular route cannot honour is dropped with a warning, not an error — only a flag you typed produces `unsupported_option`. So `config set image-format webp` will not break `deckrender notes.md`.
 

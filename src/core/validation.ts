@@ -60,8 +60,10 @@ export function validateRenderOptions(options: RenderOptions): void {
   if (options.executablePath !== undefined && typeof options.executablePath !== 'string') {
     throw DeckRenderError.usage('Invalid executablePath: expected a path string.');
   }
-  if (options.office2htmlPath !== undefined && typeof options.office2htmlPath !== 'string') {
-    throw DeckRenderError.usage('Invalid office2htmlPath: expected a path string.');
+  for (const key of ['deck2htmlPath', 'office2htmlPath'] as const) {
+    if (options[key] !== undefined && typeof options[key] !== 'string') {
+      throw DeckRenderError.usage(`Invalid ${key}: expected a path string.`);
+    }
   }
   if (options.pages !== undefined && typeof options.pages !== 'string') {
     throw DeckRenderError.usage('Invalid pages: expected a page selection string.');

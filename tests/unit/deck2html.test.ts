@@ -2,16 +2,16 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { discoverDeckSlides, parseOffice2htmlPageCount } from '../../src/engines/local/office2html.js';
+import { discoverDeckSlides, parseDeck2htmlPageCount } from '../../src/engines/local/deck2html.js';
 
-describe('office2html page-count summaries', () => {
+describe('deck2html page-count summaries', () => {
   it.each([
     ['size: 9.24 MiB, pages: 22, assets: 15, time: 1216ms', 22],
     ['Slides: 12, assets: 4', 12],
     ['Converted presentation\nPAGES: 1, ASSETS: 0\nDone.', 1],
     ['Slides:\n  2, assets: 3', 2],
   ])('reads the page count from %s', (summary, count) => {
-    expect(parseOffice2htmlPageCount(summary)).toBe(count);
+    expect(parseDeck2htmlPageCount(summary)).toBe(count);
   });
 
   it.each([
@@ -24,18 +24,18 @@ describe('office2html page-count summaries', () => {
     'pages: 22',
     'pages: 22, assets: unknown',
   ])('rejects an invalid summary: %s', (summary) => {
-    expect(() => parseOffice2htmlPageCount(summary)).toThrowError(
+    expect(() => parseDeck2htmlPageCount(summary)).toThrowError(
       expect.objectContaining({ code: 'conversion_error' })
     );
   });
 });
 
-describe('office2html standalone slide discovery', () => {
+describe('deck2html standalone slide discovery', () => {
   let fixtureDirectory: string;
   let deckDirectory: string;
 
   beforeEach(async () => {
-    fixtureDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'deckrender-office2html-test-'));
+    fixtureDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'deckrender-deck2html-test-'));
     deckDirectory = path.join(fixtureDirectory, 'deck');
     await fs.mkdir(deckDirectory);
   });

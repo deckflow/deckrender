@@ -7,10 +7,12 @@ export interface LocalRoute {
 }
 
 const LOCAL_PPTX_IMAGE_CAVEAT =
-  'Local PPTX rendering uses office2html plus Chromium with external CDN assets blocked; missing system fonts or icons can differ from the DeckFlow cloud.';
+  'Local PPTX rendering uses deck2html plus Chromium with external CDN assets blocked; missing system fonts or icons can differ from the DeckFlow cloud. ' +
+  'Without a deck2html license, objects that need its Licensed mode are drawn as placeholders.';
 
 const LOCAL_PPTX_PDF_CAVEAT =
-  'Local PDF output is printed by Chromium from office2html output with external CDN assets blocked; font metrics, icons, and complex effects may differ from the DeckFlow cloud Office pipeline.';
+  'Local PDF output is printed by Chromium from deck2html output with external CDN assets blocked; font metrics, icons, and complex effects may differ from the DeckFlow cloud Office pipeline. ' +
+  'Without a deck2html license, objects that need its Licensed mode are drawn as placeholders.';
 
 const LOCAL_PDF_IMAGE_CAVEAT =
   'Local PDF images are rasterized by PDF.js; complex transparency and blend modes can differ slightly from Acrobat or the DeckFlow cloud.';
@@ -26,12 +28,12 @@ export const LOCAL_ROUTES: Readonly<Record<SourceFormat, Partial<Record<TargetFo
   pptx: {
     image: {
       kind: 'direct',
-      tasks: ['local.office2html', 'local.capture'],
+      tasks: ['local.deck2html', 'local.capture'],
       caveat: LOCAL_PPTX_IMAGE_CAVEAT,
     },
     pdf: {
       kind: 'derived',
-      tasks: ['local.office2html', 'local.capture-pdf', 'local.pdf-merge'],
+      tasks: ['local.deck2html', 'local.capture-pdf', 'local.pdf-merge'],
       caveat: LOCAL_PPTX_PDF_CAVEAT,
     },
   },
@@ -62,7 +64,11 @@ export const LOCAL_NOT_IMPLEMENTED: Readonly<
 > = {
   ppt: localOfficePending('.ppt'),
   key: localOfficePending('.key'),
-  docx: localOfficePending('.docx'),
+  // deck2html converts DOCX too, but the paged capture for flowing documents has not been built.
+  docx: {
+    image: 'The local DOCX route has not shipped yet.',
+    pdf: 'The local DOCX route has not shipped yet.',
+  },
   doc: localOfficePending('.doc'),
   xlsx: localOfficePending('.xlsx'),
   pages: localOfficePending('.pages'),
@@ -74,7 +80,7 @@ export const LOCAL_NOT_IMPLEMENTED: Readonly<
 };
 
 function localOfficePending(format: string): Partial<Record<TargetFormat, string>> {
-  const reason = `office2html does not support ${format} input yet.`;
+  const reason = `deck2html does not support ${format} input yet.`;
   return { image: reason, pdf: reason };
 }
 

@@ -6,6 +6,18 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- Replace the deprecated `@deckflow/office2html@0.2.1` optional dependency with `@deckflow/deck2html@0.8.0`, the same converter under its new name. Every version of `@deckflow/office2html` is now marked deprecated on npm. The HTML output contract is unchanged.
+- The local PPTX step is now reported as `local.deck2html` instead of `local.office2html` in `--json` `route` and in the SDK result.
+- New names for the converter override: the `deck2html-path` config key, the `--deck2html-path` flag, `DECKRENDER_DECK2HTML_PATH`, the `deck2htmlPath` SDK option, and the `resolveDeck2htmlBinary` and `DECK2HTML_PATH_ENV` exports. The former `office2html` names keep working as fallbacks, and a `deck2html` or `office2html` executable on `PATH` is found in that order.
+- deck2html runs in its default `auto` mode. Without a DeckFlow license it uses Free mode, which draws objects that need Licensed mode, such as native charts, as visible placeholders. The local PPTX caveat now says so.
+- Local PPTX conversion no longer warns that the first run may take about 40 seconds; deck2html ships a self-contained runtime with no first-run extraction.
+
+### Known issues
+
+- Charts still do not render locally: deck2html draws them with ECharts from a CDN, and local capture blocks every external request. Before this change they rendered blank; in Free mode they are now placeholders.
+
 ## [0.3.2] - 2026-09-04
 
 ### Changed

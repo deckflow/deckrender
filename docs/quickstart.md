@@ -15,7 +15,7 @@ deckrender --version
 
 Requires Node.js 18 or newer. No credentials needed to start.
 
-The compatible default is cloud guest mode. For Community rendering on your machine, install/configure Chrome, then select local. The optional `@deckflow/office2html` entry package installs the matching platform runtime:
+The compatible default is cloud guest mode. For Community rendering on your machine, install/configure Chrome, then select local. The optional `@deckflow/deck2html` entry package installs the matching platform runtime:
 
 ```bash
 deckrender config set engine local

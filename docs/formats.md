@@ -38,7 +38,7 @@ Every ✅ in this table is a cloud conversion. A cloud gap is not concealed by t
 | `.html` `.htm` and URLs | ✅      | 🕓    | —       |
 | `.ppt` `.key` `.docx` `.doc` `.xlsx` `.pages` `.numbers` `.md` | 🕓 | 🕓 | — |
 
-Local image output supports PNG and JPEG. WebP reports `unsupported_option`; it never becomes a hidden cloud conversion. The planned rows wait on `office2html` format support.
+Local image output supports PNG and JPEG. WebP reports `unsupported_option`; it never becomes a hidden cloud conversion. The planned rows wait on `deck2html` format support, except DOCX: deck2html already converts it, and the local DOCX route is DeckRender work that has not shipped.
 
 A pair with no route at all — and none planned — fails immediately with the alternatives spelled out:
 

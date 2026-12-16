@@ -9,7 +9,7 @@ import { DeckRenderError } from '../../errors/index.js';
 import { withBaseHref } from '../../input/resolve.js';
 import type { RenderArtifact, RenderInput } from '../../types.js';
 import type { ExecuteContext } from '../engine.js';
-import type { ConvertedDeck, OfficeSlide } from './office2html.js';
+import type { ConvertedDeck, OfficeSlide } from './deck2html.js';
 import type { LocalBrowser } from './browser.js';
 
 export interface CaptureParams {
@@ -292,12 +292,12 @@ async function prepareStandaloneFrame(
     const count = await page.locator(candidate).count();
     if (count === 0) continue;
     if (count !== 1)
-      throw DeckRenderError.conversion('A standalone office2html page must contain exactly one slide host.');
+      throw DeckRenderError.conversion('A standalone deck2html page must contain exactly one slide host.');
     selector = candidate;
     break;
   }
   if (!selector)
-    throw DeckRenderError.conversion('office2html standalone page contains no recognizable slide host.');
+    throw DeckRenderError.conversion('deck2html standalone page contains no recognizable slide host.');
   await page.addStyleTag({
     content: `${OFFLINE_OFFICE_CSS}\n${printCss(viewport)}
     #app, #stage, #deck { display:block !important; position:relative !important; top:0 !important; left:0 !important; transform:none !important; }
@@ -521,19 +521,19 @@ async function deckSlides(page: import('playwright-core').Page, expectedTotal: n
   );
   if (indexes.length !== expectedTotal) {
     throw DeckRenderError.conversion(
-      `office2html reported ${expectedTotal} slides but its HTML contains ${indexes.length}.`
+      `deck2html reported ${expectedTotal} slides but its HTML contains ${indexes.length}.`
     );
   }
   if (indexes.some(({ slideIndex }) => !Number.isSafeInteger(slideIndex) || slideIndex < 0)) {
-    throw DeckRenderError.conversion('office2html produced an invalid data-slide index.');
+    throw DeckRenderError.conversion('deck2html produced an invalid data-slide index.');
   }
   const unique = new Set(indexes.map(({ slideIndex }) => slideIndex));
   if (unique.size !== indexes.length) {
-    throw DeckRenderError.conversion('office2html produced duplicate data-slide indexes.');
+    throw DeckRenderError.conversion('deck2html produced duplicate data-slide indexes.');
   }
   const orderedIndexes = [...unique].sort((a, b) => a - b);
   if (orderedIndexes.some((slideIndex, position) => slideIndex !== position)) {
-    throw DeckRenderError.conversion('office2html data-slide indexes must be contiguous and start at zero.');
+    throw DeckRenderError.conversion('deck2html data-slide indexes must be contiguous and start at zero.');
   }
   return indexes
     .map(({ slideIndex }) => ({ page: slideIndex + 1, slideIndex }))

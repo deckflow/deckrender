@@ -35,7 +35,7 @@ jobs:
           test "$TAG" = "$PKG" || { echo "Tag $TAG != package.json $PKG"; exit 1; }
 
       - run: node scripts/sync-version.mjs --check
-      - run: pnpm verify:office2html --require-installed
+      - run: pnpm verify:deck2html --require-installed
 
       - run: pnpm typecheck
       - run: pnpm lint
@@ -47,7 +47,7 @@ jobs:
       - run: pnpm test:e2e
       - run: pnpm test:packaging
 
-      # The office2html wrapper and its platform runtimes are released upstream.
+      # The deck2html wrapper and its platform runtimes are released upstream.
       # test:packaging above verifies the exact wrapper version we depend on;
       # this workflow publishes only DeckRender.
       # A version already on npm is not a failure: the tag may have been pushed

@@ -19,40 +19,40 @@ export interface OfficeSlide {
   path: string;
 }
 
-export interface Office2htmlOptions {
+export interface Deck2htmlOptions {
   binary: string;
   workDirectory: string;
   timeoutMs: number;
 }
 
-export async function convertWithOffice2html(
+export async function convertWithDeck2html(
   input: RenderInput,
-  options: Office2htmlOptions,
+  options: Deck2htmlOptions,
   ctx: ExecuteContext
 ): Promise<ConvertedDeck> {
   const inputPath = await materializePptx(input, options.workDirectory);
-  const outputDirectory = path.join(options.workDirectory, 'office2html');
+  const outputDirectory = path.join(options.workDirectory, 'deck2html');
 
   ctx.onProgress?.({
     phase: 'task',
-    task: 'local.office2html',
-    message: `Converting ${path.basename(inputPath)} locally (first run may take about 40s)`,
+    task: 'local.deck2html',
+    message: `Converting ${path.basename(inputPath)} locally`,
   });
 
-  const { stdout, stderr } = await runOffice2html(
+  const { stdout, stderr } = await runDeck2html(
     options.binary,
     [inputPath, '-o', outputDirectory],
     options.timeoutMs
   );
   const output = `${stdout}\n${stderr}`.trim();
-  const totalPages = parseOffice2htmlPageCount(output);
+  const totalPages = parseDeck2htmlPageCount(output);
 
   const indexPath = path.join(outputDirectory, 'index.html');
   let indexHtml: string;
   try {
     indexHtml = await fs.readFile(indexPath, 'utf8');
   } catch (error) {
-    throw DeckRenderError.conversion('office2html reported success but did not create index.html.', {
+    throw DeckRenderError.conversion('deck2html reported success but did not create index.html.', {
       cause: error,
     });
   }
@@ -61,15 +61,15 @@ export async function convertWithOffice2html(
   return { kind: 'deck', directory: outputDirectory, indexPath, totalPages, ...(slides ? { slides } : {}) };
 }
 
-export function parseOffice2htmlPageCount(output: string): number {
+export function parseDeck2htmlPageCount(output: string): number {
   // New builds report `size: ..., pages: N, assets: M, time: ...`.
   // Keep the old summary for explicitly configured legacy binaries.
   const match = /\b(?:Slides|pages):\s*(\d+)\s*,\s*assets:\s*\d+/i.exec(output);
   const totalPages = match ? Number(match[1]) : 0;
   if (!Number.isSafeInteger(totalPages) || totalPages <= 0) {
     throw DeckRenderError.conversion(
-      `office2html completed without a valid slide count${output ? `: ${oneLine(output)}` : '.'}`,
-      { hint: 'Expected the office2html summary `pages: N, assets: M` (or legacy `Slides: N, assets: M`).' }
+      `deck2html completed without a valid slide count${output ? `: ${oneLine(output)}` : '.'}`,
+      { hint: 'Expected the deck2html summary `pages: N, assets: M` (or legacy `Slides: N, assets: M`).' }
     );
   }
 
@@ -88,17 +88,15 @@ export async function discoverDeckSlides(
     try {
       metadata = JSON.parse(script[2] ?? '');
     } catch (error) {
-      throw DeckRenderError.conversion('office2html produced invalid slide-meta JSON.', { cause: error });
+      throw DeckRenderError.conversion('deck2html produced invalid slide-meta JSON.', { cause: error });
     }
     if (!Array.isArray(metadata) || metadata.length !== totalPages) {
-      throw DeckRenderError.conversion(
-        'office2html slide-meta count does not match its reported page count.'
-      );
+      throw DeckRenderError.conversion('deck2html slide-meta count does not match its reported page count.');
     }
     const slides: OfficeSlide[] = [];
     for (const entry of metadata) {
       if (!entry || !Number.isSafeInteger(entry.index) || entry.index < 0 || typeof entry.src !== 'string') {
-        throw DeckRenderError.conversion('office2html produced an invalid slide-meta entry.');
+        throw DeckRenderError.conversion('deck2html produced an invalid slide-meta entry.');
       }
       const src: string = entry.src;
       if (
@@ -107,7 +105,7 @@ export async function discoverDeckSlides(
         /[\\?#]/.test(src) ||
         src.split('/').some((part) => !part || part === '.' || part === '..')
       ) {
-        throw DeckRenderError.conversion('office2html slide-meta contains an unsafe slide path.');
+        throw DeckRenderError.conversion('deck2html slide-meta contains an unsafe slide path.');
       }
       slides.push({ page: entry.index + 1, path: path.resolve(directory, src) });
     }
@@ -117,7 +115,7 @@ export async function discoverDeckSlides(
       new Set(slides.map((s) => s.path)).size !== slides.length
     ) {
       throw DeckRenderError.conversion(
-        'office2html slide-meta indexes or paths are duplicated or not contiguous.'
+        'deck2html slide-meta indexes or paths are duplicated or not contiguous.'
       );
     }
     await validateSlideFiles(directory, slides);
@@ -132,7 +130,7 @@ export async function discoverDeckSlides(
     names = await fs.readdir(slidesDirectory);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
-    throw DeckRenderError.conversion('Cannot read office2html slides directory.', { cause: error });
+    throw DeckRenderError.conversion('Cannot read deck2html slides directory.', { cause: error });
   }
   const files = names
     .flatMap((name) => {
@@ -146,7 +144,7 @@ export async function discoverDeckSlides(
     (base !== 0 && base !== 1) ||
     files.some((file, index) => !Number.isSafeInteger(file.index) || file.index !== index + base)
   ) {
-    throw DeckRenderError.conversion('office2html slide files must form a complete numeric page sequence.');
+    throw DeckRenderError.conversion('deck2html slide files must form a complete numeric page sequence.');
   }
   const slides = files.map((file, index) => ({ page: index + 1, path: file.path }));
   await validateSlideFiles(directory, slides);
@@ -167,7 +165,7 @@ async function validateSlideFiles(directory: string, slides: OfficeSlide[]): Pro
         throw new Error('Slide is not a file inside the converted deck.');
       }
     } catch (error) {
-      throw DeckRenderError.conversion(`office2html page ${slide.page} is missing or not a safe HTML file.`, {
+      throw DeckRenderError.conversion(`deck2html page ${slide.page} is missing or not a safe HTML file.`, {
         cause: error,
       });
     }
@@ -186,7 +184,7 @@ async function materializePptx(input: RenderInput, workDirectory: string): Promi
   return target;
 }
 
-function runOffice2html(
+function runDeck2html(
   binary: string,
   args: string[],
   timeoutMs: number
@@ -207,12 +205,12 @@ function runOffice2html(
         reject(
           DeckRenderError.conversion(
             timedOut
-              ? `office2html timed out after ${Math.ceil(timeoutMs / 1000)}s.`
-              : `office2html failed${detail ? `: ${detail}` : '.'}`,
+              ? `deck2html timed out after ${Math.ceil(timeoutMs / 1000)}s.`
+              : `deck2html failed${detail ? `: ${detail}` : '.'}`,
             {
               hint: timedOut
-                ? 'Increase --timeout; the first office2html run may spend 20–40 seconds warming up.'
-                : 'The local converter currently accepts PPTX input only.',
+                ? 'Increase --timeout for very large decks.'
+                : 'The local engine currently converts PPTX input only.',
               cause: error,
             }
           )

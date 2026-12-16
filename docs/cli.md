@@ -141,7 +141,7 @@ For webp output the filter is applied before conversion, so narrowing the range 
 | Key                                                                   | Goes to                                                     |
 | --------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `api-key`                                                             | `~/.deckflow/credentials` — shared with every DeckFlow tool |
-| `engine` `office2html-path` `profile` `format` `image-format` `quality` `width` `scale` `timeout` | `~/.deckrender/config.json` |
+| `engine` `deck2html-path` `profile` `format` `image-format` `quality` `width` `scale` `timeout` | `~/.deckrender/config.json` |
 
 ### `deckrender formats`
 

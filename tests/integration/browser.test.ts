@@ -280,7 +280,7 @@ describe('browser validation and artifact lifecycle', () => {
     expect(createDeck).not.toHaveBeenCalled();
   });
 
-  it.each(['engine', 'out', 'executablePath', 'office2htmlPath', 'signal', 'profile'])(
+  it.each(['engine', 'out', 'executablePath', 'deck2htmlPath', 'office2htmlPath', 'signal', 'profile'])(
     'rejects unsupported %s rather than ignoring it',
     async (key) => {
       await expect(

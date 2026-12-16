@@ -6,17 +6,17 @@ import fs from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readOffice2htmlPackage, verifyOffice2htmlManifest } from './office2html-packages.mjs';
+import { readDeck2htmlPackage, verifyDeck2htmlManifest } from './deck2html-packages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageRequire = createRequire(path.join(root, 'package.json'));
 const args = process.argv.slice(2);
 assert(
   args.every((arg) => arg === '--require-installed'),
-  'Usage: verify-office2html.mjs [--require-installed]'
+  'Usage: verify-deck2html.mjs [--require-installed]'
 );
 const required = args.includes('--require-installed');
-const { target } = await readOffice2htmlPackage(root);
+const { target } = await readDeck2htmlPackage(root);
 console.log(`Verified the single pinned ${target.name}@${target.version} lockfile dependency.`);
 
 let entryPath;
@@ -29,7 +29,7 @@ try {
 
 if (entryPath) {
   const manifest = JSON.parse(await fs.readFile(path.join(path.dirname(entryPath), 'package.json'), 'utf8'));
-  verifyOffice2htmlManifest(manifest, target);
+  verifyDeck2htmlManifest(manifest, target);
 
   let runtime;
   try {

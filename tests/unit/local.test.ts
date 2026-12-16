@@ -17,13 +17,13 @@ describe('local render planning', () => {
   it('plans the PPTX image pipeline independently from cloud tasks', () => {
     const { plan } = buildPlan({ engine: 'local', source: 'pptx', target: 'image' });
     expect(plan.kind).toBe('direct');
-    expect(plan.steps.map((step) => step.task)).toEqual(['local.office2html', 'local.capture']);
+    expect(plan.steps.map((step) => step.task)).toEqual(['local.deck2html', 'local.capture']);
   });
 
   it('plans vector PDF printing and numeric merge as an explicit chain', () => {
     const { plan } = buildPlan({ engine: 'local', source: 'pptx', target: 'pdf' });
     expect(plan.steps.map((step) => step.task)).toEqual([
-      'local.office2html',
+      'local.deck2html',
       'local.capture-pdf',
       'local.pdf-merge',
     ]);
@@ -124,7 +124,7 @@ describe('engine selection', () => {
 });
 
 describe('local capture contracts', () => {
-  it('reads office2html viewport and decimal aspect ratio', () => {
+  it('reads deck2html viewport and decimal aspect ratio', () => {
     const html = `<meta name="viewport" content="width=1920"><style>#deck { width:1920px; aspect-ratio:1.3333 }</style>`;
     expect(parseDeckViewport(html)).toEqual({ width: 1920, height: 1440 });
   });
