@@ -1,0 +1,61 @@
+{
+  "name": "deckrender",
+  "version": "0.2.0",
+  "description": "Render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video. One command, predictable output.",
+  "type": "module",
+  "bin": {
+    "deckrender": "./bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./browser": {
+      "types": "./browser.d.ts",
+      "import": "./browser.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin.js",
+    "index.js",
+    "index.d.ts",
+    "browser.js",
+    "browser.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@deckflow/deckrender": "0.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "cli",
+    "render",
+    "deckflow",
+    "pptx",
+    "pdf",
+    "keynote",
+    "docx",
+    "screenshot",
+    "thumbnail",
+    "document-conversion"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deckflow/deckrender.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/deckflow/deckrender#readme",
+  "bugs": {
+    "url": "https://github.com/deckflow/deckrender/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
