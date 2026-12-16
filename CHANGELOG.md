@@ -6,6 +6,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/pack-short-package.mjs` packs the unscoped `deckrender` package from the current build: the same release as `@deckflow/deckrender` under the short name, so `npm install -g deckrender` and `npx deckrender` install the full CLI and SDK without depending on the scoped package.
+
 ## [0.5.0] - 2026-12-16
 
 ### Changed
