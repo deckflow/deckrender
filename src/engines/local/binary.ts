@@ -4,18 +4,30 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { DeckRenderError } from '../../errors/index.js';
 
+export const DECK2HTML_PATH_ENV = 'DECKRENDER_DECK2HTML_PATH';
+
+/**
+ * Environment override from releases that used `@deckflow/office2html`.
+ * Still honoured, after {@link DECK2HTML_PATH_ENV}, so existing setups keep working.
+ */
 export const OFFICE2HTML_PATH_ENV = 'DECKRENDER_OFFICE2HTML_PATH';
 
-const OFFICE2HTML_PACKAGE = '@deckflow/office2html';
+const DECK2HTML_PACKAGE = '@deckflow/deck2html';
 
-interface Office2htmlPackage {
+/** Executable names searched on PATH, newest first. `office2html` is the converter's former name. */
+const PATH_EXECUTABLES = ['deck2html', 'office2html'];
+
+interface Deck2htmlPackage {
   getBinaryPath?: () => unknown;
 }
 
-export async function resolveOffice2htmlBinary(explicitPath?: string): Promise<string> {
-  const configured = explicitPath ?? (process.env[OFFICE2HTML_PATH_ENV] || undefined);
+export async function resolveDeck2htmlBinary(explicitPath?: string): Promise<string> {
+  const configured =
+    explicitPath ??
+    (process.env[DECK2HTML_PATH_ENV] || undefined) ??
+    (process.env[OFFICE2HTML_PATH_ENV] || undefined);
   if (configured !== undefined) {
-    return requireExecutable(configured, 'office2html');
+    return requireExecutable(configured, 'deck2html');
   }
 
   const packaged = await resolvePackagedBinary();
@@ -23,18 +35,20 @@ export async function resolveOffice2htmlBinary(explicitPath?: string): Promise<s
     return packaged;
   }
 
-  const fromPath = await findOnPath(process.platform === 'win32' ? 'office2html.exe' : 'office2html');
-  if (fromPath) {
-    return fromPath;
+  for (const name of PATH_EXECUTABLES) {
+    const fromPath = await findOnPath(process.platform === 'win32' ? `${name}.exe` : name);
+    if (fromPath) {
+      return fromPath;
+    }
   }
 
   const configureHint =
-    `Set ${OFFICE2HTML_PATH_ENV} or run ` +
-    '`deckrender config set office2html-path /absolute/path/to/office2html` ' +
-    'to use a custom executable, or add office2html to PATH.';
-  throw DeckRenderError.render('office2html is required for local PPTX rendering but was not found.', {
+    `Set ${DECK2HTML_PATH_ENV} or run ` +
+    '`deckrender config set deck2html-path /absolute/path/to/deck2html` ' +
+    'to use a custom executable, or add deck2html to PATH.';
+  throw DeckRenderError.render('deck2html is required for local PPTX rendering but was not found.', {
     hint:
-      `Install ${OFFICE2HTML_PACKAGE} with optional dependencies enabled, or reinstall deckrender ` +
+      `Install ${DECK2HTML_PACKAGE} with optional dependencies enabled, or reinstall deckrender ` +
       'with optional dependencies ' +
       'enabled (`npm install --include=optional @deckflow/deckrender`; for a global CLI, ' +
       '`npm install -g --include=optional @deckflow/deckrender`). ' +
@@ -44,9 +58,9 @@ export async function resolveOffice2htmlBinary(explicitPath?: string): Promise<s
 
 async function resolvePackagedBinary(): Promise<string | undefined> {
   const packageRequire = createRequire(import.meta.url);
-  let runtime: Office2htmlPackage;
+  let runtime: Deck2htmlPackage;
   try {
-    runtime = packageRequire(OFFICE2HTML_PACKAGE) as Office2htmlPackage;
+    runtime = packageRequire(DECK2HTML_PACKAGE) as Deck2htmlPackage;
   } catch {
     return undefined;
   }
@@ -106,3 +120,6 @@ async function findOnPath(name: string): Promise<string | undefined> {
   }
   return undefined;
 }
+
+/** @deprecated Use {@link resolveDeck2htmlBinary}. Kept for SDK callers of earlier releases. */
+export const resolveOffice2htmlBinary = resolveDeck2htmlBinary;

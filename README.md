@@ -37,13 +37,13 @@ npm install -g @deckflow/deckrender
 
 Requires Node.js 18 or newer.
 
-For Community/local rendering, install Chrome or Chromium. DeckRender has one optional converter dependency, `@deckflow/office2html@0.2.1`; that package installs the matching platform runtime. DeckRender does not maintain the platform mapping or bundle/republish the binaries. See [Local engine setup](docs/engines.md#local-engine-setup).
+For Community/local rendering, install Chrome or Chromium. DeckRender has one optional converter dependency, `@deckflow/deck2html@0.8.0`; that package installs the matching platform runtime. DeckRender does not maintain the platform mapping or bundle/republish the binaries. See [Local engine setup](docs/engines.md#local-engine-setup).
 
-Only the current OS/CPU binary is installed, as selected by `@deckflow/office2html`. Cloud-only and browser-only users can skip optional local dependencies with `npm install --omit=optional @deckflow/deckrender` (add `-g` for the CLI). To enable local rendering later, reinstall with `npm install --include=optional @deckflow/deckrender`. pnpm users can omit local dependencies with `pnpm add --no-optional @deckflow/deckrender`.
+Only the current OS/CPU binary is installed, as selected by `@deckflow/deck2html`. Cloud-only and browser-only users can skip optional local dependencies with `npm install --omit=optional @deckflow/deckrender` (add `-g` for the CLI). To enable local rendering later, reinstall with `npm install --include=optional @deckflow/deckrender`. pnpm users can omit local dependencies with `pnpm add --no-optional @deckflow/deckrender`.
 
 For cloud-only installs, npm's `--omit=optional` and pnpm's `--no-optional` leave the converter entry package and its platform runtime uninstalled.
 
-`office2html` is resolved only for local PPTX conversion; cloud, browser, HTML, and PDF routes do not need it. Rendering never runs a package installer or downloads a missing binary automatically.
+`deck2html` is resolved only for local PPTX conversion; cloud, browser, HTML, and PDF routes do not need it. Rendering never runs a package installer or downloads a missing binary automatically.
 
 ## Quick start
 
@@ -165,7 +165,7 @@ const result = await render({
   out: 'frames/',
 });
 
-console.log(result.route); // ['local.office2html', 'local.capture']
+console.log(result.route); // ['local.deck2html', 'local.capture']
 console.log(result.outputs); // [{ page: 1, file: 'frames/001.png', ... }]
 ```
 
@@ -220,7 +220,7 @@ API key. See [Browser SDK](docs/browser.md) for authentication, CORS, and lifecy
 Input (file | URL | stdin)
    → InputResolver     normalize and classify
    → RenderPlan        engine-specific source × target route table
-   → LocalEngine       office2html + Chromium + PDF.js
+   → LocalEngine       deck2html + Chromium + PDF.js
      or CloudEngine    DeckTools tasks
    → ArtifactWriter    page selection, naming, files / directory / zip
    → Result            human text or --json
@@ -236,7 +236,7 @@ Cloud rendering is performed through [`@deckflow/decktools-sdk`](https://www.npm
 | `cloud`       | DeckFlow cloud       | source and intermediates |
 | `passthrough` | your machine         | nothing                  |
 
-Local PPTX capture blocks the CDN references emitted by `office2html` and uses local CSS/system-font fallbacks. URL input still fetches the URL the user requested, and generic HTML may load its own referenced assets; neither path calls the DeckFlow API. `--json` reports the actual `engine` and route so the boundary is auditable.
+Local PPTX capture blocks the CDN references emitted by `deck2html` and uses local CSS/system-font fallbacks. URL input still fetches the URL the user requested, and generic HTML may load its own referenced assets; neither path calls the DeckFlow API. `--json` reports the actual `engine` and route so the boundary is auditable.
 
 Full detail, including chained routes and URL input: [`docs/formats.md`](docs/formats.md#where-rendering-happens).
 

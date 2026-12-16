@@ -10,10 +10,10 @@ import {
   type RenderStep,
 } from '../../types.js';
 import type { EngineOutput, ExecuteContext, RenderEngine } from '../engine.js';
-import { resolveOffice2htmlBinary } from './binary.js';
+import { resolveDeck2htmlBinary } from './binary.js';
 import { launchLocalBrowser, type LocalBrowser } from './browser.js';
 import { captureDeckImages, captureGenericHtml, printDeckPages, type CaptureParams } from './capture.js';
-import { convertWithOffice2html, type ConvertedDeck } from './office2html.js';
+import { convertWithDeck2html, type ConvertedDeck } from './deck2html.js';
 import { mergePdfPages } from './pdf.js';
 import { renderPdfWithPdfJs } from './pdfjs.js';
 
@@ -21,6 +21,8 @@ export interface LocalEngineOptions {
   /** Per-operation timeout in seconds. */
   timeout?: number;
   executablePath?: string;
+  deck2htmlPath?: string;
+  /** @deprecated Former name of `deck2htmlPath`; used only when that is unset. */
   office2htmlPath?: string;
 }
 
@@ -37,12 +39,12 @@ export class LocalEngine implements RenderEngine {
 
   private readonly timeoutMs: number;
   private readonly executablePath?: string;
-  private readonly office2htmlPath?: string;
+  private readonly deck2htmlPath?: string;
 
   constructor(options: LocalEngineOptions = {}) {
     this.timeoutMs = (options.timeout ?? DEFAULT_TIMEOUT_SECONDS) * 1_000;
     this.executablePath = options.executablePath;
-    this.office2htmlPath = options.office2htmlPath;
+    this.deck2htmlPath = options.deck2htmlPath ?? options.office2htmlPath;
   }
 
   supports(plan: RenderPlan): boolean {
@@ -67,10 +69,10 @@ export class LocalEngine implements RenderEngine {
     try {
       for (const step of plan.steps) {
         switch (step.task) {
-          case 'local.office2html': {
+          case 'local.deck2html': {
             assertCarrier(carrier, 'input', step);
-            const binary = await resolveOffice2htmlBinary(this.office2htmlPath);
-            carrier = await convertWithOffice2html(
+            const binary = await resolveDeck2htmlBinary(this.deck2htmlPath);
+            carrier = await convertWithDeck2html(
               ctx.input,
               { binary, workDirectory, timeoutMs: this.timeoutMs },
               ctx
@@ -198,5 +200,10 @@ export {
   localSupportedTargets,
   type LocalRoute,
 } from './routes.js';
-export { resolveOffice2htmlBinary, OFFICE2HTML_PATH_ENV } from './binary.js';
+export {
+  resolveDeck2htmlBinary,
+  resolveOffice2htmlBinary,
+  DECK2HTML_PATH_ENV,
+  OFFICE2HTML_PATH_ENV,
+} from './binary.js';
 export { CHROMIUM_PATH_ENV } from './browser.js';

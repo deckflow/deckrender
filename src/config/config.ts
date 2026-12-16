@@ -14,6 +14,8 @@ import { MAX_RENDER_SCALE, MAX_RENDER_WIDTH, MAX_TIMEOUT_SECONDS } from '../core
 export const ConfigSchema = z
   .object({
     engine: z.enum(ENGINE_PREFERENCES).optional(),
+    deck2htmlPath: z.string().min(1).optional(),
+    /** Former name of `deck2htmlPath`, still read so existing config files keep working. */
     office2htmlPath: z.string().min(1).optional(),
     profile: z.enum(PROFILE_NAMES).optional(),
     format: z.enum(TARGET_FORMATS).optional(),
@@ -30,6 +32,7 @@ export type ConfigData = z.infer<typeof ConfigSchema>;
 /** Config keys as written on the command line, e.g. `image-format`. */
 export const CONFIG_KEYS = [
   'engine',
+  'deck2html-path',
   'office2html-path',
   'profile',
   'format',
@@ -44,6 +47,7 @@ export type ConfigKey = (typeof CONFIG_KEYS)[number];
 
 const KEY_TO_FIELD: Record<ConfigKey, keyof ConfigData> = {
   engine: 'engine',
+  'deck2html-path': 'deck2htmlPath',
   'office2html-path': 'office2htmlPath',
   profile: 'profile',
   format: 'format',

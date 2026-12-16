@@ -11,7 +11,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import type { ExecuteContext } from '../../src/engines/engine.js';
 import { launchLocalBrowser, type LocalBrowser } from '../../src/engines/local/browser.js';
 import { captureDeckImages, imageDimensions, printDeckPages } from '../../src/engines/local/capture.js';
-import type { ConvertedDeck } from '../../src/engines/local/office2html.js';
+import type { ConvertedDeck } from '../../src/engines/local/deck2html.js';
 import { mergePdfPages } from '../../src/engines/local/pdf.js';
 
 const describeLocal = process.env.DECKRENDER_LOCAL_E2E === '1' ? describe : describe.skip;
@@ -179,7 +179,7 @@ function expectReady(observation: Observation | undefined, page: number): void {
   expect(observation?.shapeRotation).toBeCloseTo(5, 3);
 }
 
-describeLocal('standalone office2html slides', () => {
+describeLocal('standalone deck2html slides', () => {
   let workDirectory: string | undefined;
   let browser: LocalBrowser | undefined;
   let server: http.Server | undefined;

@@ -44,6 +44,7 @@ interface RenderCliOptions {
   embedFonts?: boolean;
   timeout?: string;
   executablePath?: string;
+  deck2htmlPath?: string;
   office2htmlPath?: string;
   json?: boolean;
   quiet?: boolean;
@@ -74,7 +75,8 @@ export function registerRenderCommand(program: Command): void {
     .option('--embed-fonts', 'Embed fonts on routes that pass through HTML to PPTX')
     .option('--timeout <seconds>', 'Task timeout in seconds')
     .addOption(new Option('--executable-path <path>', 'Local Chromium executable').hideHelp())
-    .addOption(new Option('--office2html-path <path>', 'Local office2html executable').hideHelp())
+    .addOption(new Option('--deck2html-path <path>', 'Local deck2html executable').hideHelp())
+    .addOption(new Option('--office2html-path <path>', 'Former name of --deck2html-path').hideHelp())
     .addOption(new Option('--fps <n>', 'Video frame rate').hideHelp())
     .addOption(new Option('--duration <seconds>', 'Seconds per slide').hideHelp())
     .addOption(new Option('--transition <name>', 'Slide transition').hideHelp())
@@ -253,8 +255,14 @@ async function runRender(
     ...(layered.embedFonts !== undefined ? { embedFonts: layered.embedFonts } : {}),
     ...(layered.timeout !== undefined ? { timeout: layered.timeout } : {}),
     ...((options.executablePath ?? undefined) ? { executablePath: options.executablePath } : {}),
-    ...((options.office2htmlPath ?? config.office2htmlPath)
-      ? { office2htmlPath: options.office2htmlPath ?? config.office2htmlPath }
+    ...((options.deck2htmlPath ?? options.office2htmlPath ?? config.deck2htmlPath ?? config.office2htmlPath)
+      ? {
+          deck2htmlPath:
+            options.deck2htmlPath ??
+            options.office2htmlPath ??
+            config.deck2htmlPath ??
+            config.office2htmlPath,
+        }
       : {}),
     soft,
     onProgress: (event) => reporter.progress(event.message),

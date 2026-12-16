@@ -6,7 +6,7 @@ export type EnginePreference = (typeof ENGINE_PREFERENCES)[number];
 
 /** Tasks understood by the bundled Community/local engine. */
 export const LOCAL_TASK_TYPES = [
-  'local.office2html',
+  'local.deck2html',
   'local.capture',
   'local.capture-pdf',
   'local.pdf-merge',
@@ -143,7 +143,9 @@ export interface RenderOptions {
   timeout?: number;
   /** Chromium/Chrome executable used by the local engine. */
   executablePath?: string;
-  /** office2html executable used by local PPTX routes. */
+  /** deck2html executable used by local PPTX routes. */
+  deck2htmlPath?: string;
+  /** @deprecated Former name of {@link RenderOptions.deck2htmlPath}; used only when that is unset. */
   office2htmlPath?: string;
   /**
    * Options that came from a profile or config file rather than being chosen

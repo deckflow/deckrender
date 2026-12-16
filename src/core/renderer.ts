@@ -30,7 +30,9 @@ export interface RendererOptions extends CredentialOverrides {
   customEngine?: RenderEngine;
   /** Local Chromium override. */
   executablePath?: string;
-  /** Local office2html override. */
+  /** Local deck2html override. */
+  deck2htmlPath?: string;
+  /** @deprecated Former name of `deck2htmlPath`; used only when that is unset. */
   office2htmlPath?: string;
   /** Called with non-fatal notices, e.g. a snapped resolution. */
   onWarning?: (message: string) => void;
@@ -176,8 +178,8 @@ async function executePlan(
             ...((options.executablePath ?? rendererOptions.executablePath)
               ? { executablePath: options.executablePath ?? rendererOptions.executablePath }
               : {}),
-            ...((options.office2htmlPath ?? rendererOptions.office2htmlPath)
-              ? { office2htmlPath: options.office2htmlPath ?? rendererOptions.office2htmlPath }
+            ...(deck2htmlPathFor(options, rendererOptions)
+              ? { deck2htmlPath: deck2htmlPathFor(options, rendererOptions) }
               : {}),
           }),
         }
@@ -230,6 +232,16 @@ interface EngineSelection {
  * credentialed one: a bad credential is answered with guest mode, and only a
  * backend that refuses guests too is worth interrupting the user for.
  */
+/** Per-call options win over renderer options; the former `office2htmlPath` name is a fallback at each level. */
+function deck2htmlPathFor(options: RenderOptions, rendererOptions: RendererOptions): string | undefined {
+  return (
+    options.deck2htmlPath ??
+    options.office2htmlPath ??
+    rendererOptions.deck2htmlPath ??
+    rendererOptions.office2htmlPath
+  );
+}
+
 async function createCloudEngine(
   options: RenderOptions,
   rendererOptions: RendererOptions

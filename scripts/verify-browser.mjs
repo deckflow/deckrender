@@ -43,7 +43,7 @@ try {
     0,
     'Browser bundle must have no external runtime imports'
   );
-  assert(!Object.keys(built.metafile.inputs).some((file) => /playwright|office2html|pdfjs|node:/.test(file)));
+  assert(!Object.keys(built.metafile.inputs).some((file) => /playwright|deck2html|pdfjs|node:/.test(file)));
   const declarations = await readFile(path.join(pkg, 'dist/browser/index.d.ts'), 'utf8');
   assert(!/reference types="node"|from ['"](?:node:|@deckops|@deckflow\/decktools-sdk)|\bNodeJS\b/.test(declarations));
   // Native module import in Node must also be side-effect free (SSR import safety).

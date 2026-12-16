@@ -212,7 +212,7 @@ describe('output streams', () => {
     expect(payload.matrix.pptx.image).toMatchObject({
       supported: true,
       engine: 'local',
-      tasks: ['local.office2html', 'local.capture'],
+      tasks: ['local.deck2html', 'local.capture'],
     });
     expect(payload.matrix.pptx.video).toEqual({ supported: false, planned: false });
     expect(payload.matrix.docx.image).toMatchObject({ supported: false, planned: true });
@@ -237,6 +237,30 @@ describe('config', () => {
     expect(payload.defaults).toMatchObject({ profile: 'web' });
     expect(payload.files.config).toContain('config.json');
     expect(payload.files.credentials).toContain('credentials');
+  });
+
+  it('uses the deck2html path, falling back to the former office2html key', async () => {
+    const deck = path.join(workDir, 'converter-path.pptx');
+    await fs.writeFile(deck, 'not a real deck');
+    const legacy = path.join(workDir, 'missing-office2html');
+    const current = path.join(workDir, 'missing-deck2html');
+    // stderr carries the route caveat line before the error envelope, so look for the path itself.
+    const renderLocally = async (): Promise<string> =>
+      (await cli([deck, '--engine', 'local', '-o', path.join(workDir, 'out'), '--json'])).stderr;
+
+    try {
+      expect((await cli(['config', 'set', 'office2html-path', legacy])).code).toBe(0);
+      expect(await renderLocally()).toContain(legacy);
+
+      expect((await cli(['config', 'set', 'deck2html-path', current])).code).toBe(0);
+      expect(await renderLocally()).toContain(current);
+
+      const defaults = JSON.parse((await cli(['config', 'list', '--json'])).stdout).defaults;
+      expect(defaults).toMatchObject({ deck2htmlPath: current, office2htmlPath: legacy });
+    } finally {
+      await cli(['config', 'unset', 'deck2html-path']);
+      await cli(['config', 'unset', 'office2html-path']);
+    }
   });
 
   it('stores the default engine as a render preference', async () => {

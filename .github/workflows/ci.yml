@@ -11,7 +11,9 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where playwright-core 1.55.1 cannot install
+    # Chromium's system dependencies. Move on when Playwright is upgraded.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -32,7 +34,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm verify:office2html --require-installed
+      - run: pnpm verify:deck2html --require-installed
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm exec prettier --check 'src/**/*.ts' 'tests/**/*.ts'

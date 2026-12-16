@@ -63,7 +63,7 @@ describeLocal('real local engine', () => {
   });
 
   const pptx = process.env.DECKRENDER_LOCAL_PPTX;
-  (pptx ? it : it.skip)('renders a real PPTX through office2html', async () => {
+  (pptx ? it : it.skip)('renders a real PPTX through deck2html', async () => {
     const result = await createRenderer().render({
       input: pptx!,
       engine: 'local',
@@ -71,7 +71,7 @@ describeLocal('real local engine', () => {
       pages: '1',
       out: path.join(workDirectory, 'pptx.png'),
     });
-    expect(result.route).toEqual(['local.office2html', 'local.capture']);
+    expect(result.route).toEqual(['local.deck2html', 'local.capture']);
     expect(result.outputs[0]?.page).toBe(1);
   });
 });

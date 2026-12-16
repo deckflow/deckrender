@@ -23,7 +23,7 @@
 - HTML/URL→image through Chromium
 - Numeric page-order guarantees and post-write temporary cleanup
 - Strict local PPTX/PDF boundary: no credential resolution, upload or silent cloud fallback
-- One pinned upstream `@deckflow/office2html` dependency that owns platform-runtime selection; cloud-only installs can omit it
+- One pinned upstream `@deckflow/office2html` dependency that owns platform-runtime selection; cloud-only installs can omit it (replaced by `@deckflow/deck2html`, see CHANGELOG)
 - A separate cloud-only browser entry with File/binary/inline text input and URL/Blob output
 - Shared planning and artifact execution; Node/CLI filesystem behavior stays compatible
 - Explicit browser guest opt-in, user-token authentication, and DOM-only consumer tests
@@ -35,7 +35,7 @@ The Community engine sells local capability: engine, CLI and SDK. The cloud tier
 - Explicit `local` is strict and never falls back.
 - `auto` is local-first and warns before selecting cloud.
 - Cloud-only combinations remain upstream DeckTools asks.
-- Local-only planned combinations remain upstream `office2html` asks.
+- Local-only planned combinations remain upstream `deck2html` asks, except DOCX, which deck2html already converts.
 
 See [engines.md](engines.md) for setup and privacy details.
 
@@ -48,10 +48,13 @@ See [engines.md](engines.md) for setup and privacy details.
 
 ### Local distribution and offline fidelity
 
-- Add `office2html --version` and machine-readable conversion output.
-- Add upstream `office2html --offline` self-contained HTML so the local compatibility CSS/system-font fallback can be retired.
+- Add machine-readable `deck2html` conversion output (`deck2html --version` already exists).
+- Add upstream `deck2html --offline` self-contained HTML so the local compatibility CSS/system-font fallback can be retired.
 - Add versioned local font/icon assets where licensing permits.
-- Extend local routes as `office2html` gains DOCX, XLSX and Keynote support.
+- Render charts locally: deck2html draws them with ECharts from a CDN, which local capture blocks.
+- Report deck2html's Free-mode placeholders as render warnings instead of only the route caveat.
+- Add a local DOCX route; deck2html already converts DOCX, but DeckRender has no paged capture for flowing documents yet.
+- Extend local routes as `deck2html` gains XLSX and Keynote support.
 
 ### Throughput
 

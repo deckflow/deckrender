@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verify the published @deckflow/office2html wrapper contract and DeckRender's
+ * Verify the published @deckflow/deck2html wrapper contract and DeckRender's
  * npm/pnpm install behavior. Platform selection belongs to the wrapper package.
  * Requires npm, pnpm, tar, and an existing dist/ build.
  */
@@ -14,19 +14,19 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { readOffice2htmlPackage, verifyOffice2htmlManifest } from './office2html-packages.mjs';
+import { readDeck2htmlPackage, verifyDeck2htmlManifest } from './deck2html-packages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const execute = promisify(execFile);
 const upstreamRegistry = 'https://registry.npmjs.org/';
-const { target } = await readOffice2htmlPackage(root);
+const { target } = await readDeck2htmlPackage(root);
 const temporaryRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'deckrender-packaging-'));
 
 try {
   const mainPnpm = await packMain('pnpm');
   const mainNpm = await packMain('npm');
   console.log(
-    `Verified npm and pnpm DeckRender tarballs: only ${target.name} is declared for office2html.`
+    `Verified npm and pnpm DeckRender tarballs: only ${target.name} is declared for deck2html.`
   );
 
   await verifyWrapperTarball();
@@ -73,7 +73,7 @@ async function verifyWrapperTarball() {
     target.integrity,
     `Tarball integrity mismatch for ${spec}.`
   );
-  const { cli, platformPackages } = verifyOffice2htmlManifest(packed.manifest, target);
+  const { cli, platformPackages } = verifyDeck2htmlManifest(packed.manifest, target);
   for (const file of [packed.manifest.main, cli]) {
     assert(
       packed.files.some((entry) => entry.path === file),
@@ -141,7 +141,7 @@ async function verifyInstall({ name, manager, main, omit }) {
   assert.equal(typeof runtime.getBinaryPath, 'function', `${target.name} must export getBinaryPath().`);
   const binaryPath = runtime.getBinaryPath();
   const stat = await fs.stat(binaryPath);
-  assert(stat.isFile() && stat.size > 0, `${name} installed no native office2html executable.`);
+  assert(stat.isFile() && stat.size > 0, `${name} installed no native deck2html executable.`);
   if (process.platform !== 'win32') await fs.access(binaryPath, fsConstants.X_OK);
   console.log(`${name}: ${target.name} resolved ${binaryPath}.`);
 }
@@ -167,7 +167,7 @@ async function packMain(manager) {
   }
   assert(
     packed.files.every(
-      ({ path: file }) => !file.startsWith('packages/') && !/(^|\/)office2html(?:\.exe)?$/.test(file)
+      ({ path: file }) => !file.startsWith('packages/') && !/(^|\/)deck2html(?:\.exe)?$/.test(file)
     ),
     'The DeckRender tarball must not bundle platform binaries.'
   );
@@ -175,10 +175,10 @@ async function packMain(manager) {
     !JSON.stringify(packed.manifest).includes('workspace:'),
     'The DeckRender tarball must not contain workspace dependencies.'
   );
-  const directOffice2html = Object.keys(packed.manifest.optionalDependencies ?? {}).filter((name) =>
-    name.startsWith('@deckflow/office2html')
+  const directDeck2html = Object.keys(packed.manifest.optionalDependencies ?? {}).filter((name) =>
+    name.startsWith('@deckflow/deck2html')
   );
-  assert.deepEqual(directOffice2html, [target.name]);
+  assert.deepEqual(directDeck2html, [target.name]);
   assert.equal(packed.manifest.optionalDependencies[target.name], target.version);
   return packed;
 }
