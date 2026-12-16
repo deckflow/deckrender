@@ -28,18 +28,20 @@ It is to documents what `ffmpeg` is to media: one command, a small set of flags,
 ## Install
 
 ```bash
-npx -y @deckflow/deckrender@latest deck.pptx
+npx -y deckrender@latest deck.pptx
 ```
 
 ```bash
-npm install -g @deckflow/deckrender
+npm install -g deckrender
 ```
+
+For the TypeScript SDK, install `@deckrender/sdk` instead (see [Use it as a library](#use-it-as-a-library)).
 
 Requires Node.js 18 or newer.
 
 For Community/local rendering, install Chrome or Chromium. DeckRender has one optional converter dependency, `@deckflow/deck2html@0.8.0`; that package installs the matching platform runtime. DeckRender does not maintain the platform mapping or bundle/republish the binaries. See [Local engine setup](docs/engines.md#local-engine-setup).
 
-Only the current OS/CPU binary is installed, as selected by `@deckflow/deck2html`. Cloud-only and browser-only users can skip optional local dependencies with `npm install --omit=optional @deckflow/deckrender` (add `-g` for the CLI). To enable local rendering later, reinstall with `npm install --include=optional @deckflow/deckrender`. pnpm users can omit local dependencies with `pnpm add --no-optional @deckflow/deckrender`.
+Only the current OS/CPU binary is installed, as selected by `@deckflow/deck2html`. Cloud-only and browser-only users can skip optional local dependencies with `npm install -g --omit=optional deckrender` (or `npm install --omit=optional @deckrender/sdk` for the SDK). To enable local rendering later, reinstall with `--include=optional`. pnpm users can omit local dependencies with `pnpm add --no-optional`.
 
 For cloud-only installs, npm's `--omit=optional` and pnpm's `--no-optional` leave the converter entry package and its platform runtime uninstalled.
 
@@ -151,11 +153,18 @@ The local engine does not resolve or send credentials.
 
 ## Use it as a library
 
-The CLI and the programmatic API ship in the same package. The root import is the
-Node.js API; browser applications use the separate cloud-only entry below.
+The programmatic API is published as `@deckrender/sdk`:
+
+```bash
+npm install @deckrender/sdk
+```
+
+The root import is the Node.js API; browser applications use the separate
+cloud-only entry below. The `deckrender` package also exports both entries, so
+existing `import 'deckrender'` code keeps working.
 
 ```ts
-import { render } from '@deckflow/deckrender';
+import { render } from '@deckrender/sdk';
 
 const result = await render({
   input: 'deck.pptx',
@@ -172,7 +181,7 @@ console.log(result.outputs); // [{ page: 1, file: 'frames/001.png', ... }]
 Reuse configuration, or swap in your own render backend:
 
 ```ts
-import { createRenderer, type RenderEngine } from '@deckflow/deckrender';
+import { createRenderer, type RenderEngine } from '@deckrender/sdk';
 
 const renderer = createRenderer({
   apiKey: process.env.DECKFLOW_API_KEY,
@@ -183,7 +192,7 @@ const renderer = createRenderer({
 ### Browser applications
 
 ```ts
-import { createRenderer } from '@deckflow/deckrender/browser';
+import { createRenderer } from '@deckrender/sdk/browser';
 
 const renderer = createRenderer({ getToken: () => auth.getDeckFlowToken() });
 const result = await renderer.render({ input: file, format: 'image', pages: '1-3' });

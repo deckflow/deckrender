@@ -50,8 +50,8 @@ export async function resolveDeck2htmlBinary(explicitPath?: string): Promise<str
     hint:
       `Install ${DECK2HTML_PACKAGE} with optional dependencies enabled, or reinstall deckrender ` +
       'with optional dependencies ' +
-      'enabled (`npm install --include=optional @deckflow/deckrender`; for a global CLI, ' +
-      '`npm install -g --include=optional @deckflow/deckrender`). ' +
+      'enabled (`npm install -g --include=optional deckrender` for the CLI, or ' +
+      '`npm install --include=optional @deckrender/sdk` for the SDK). ' +
       configureHint,
   });
 }

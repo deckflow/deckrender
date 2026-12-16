@@ -5,7 +5,7 @@
 ## 1. 接入前确认
 
 - 运行环境：现代浏览器，页面必须使用 HTTPS 或 `localhost`。
-- SDK 入口：`@deckflow/deckrender/browser`，不要从包根路径导入。
+- SDK 入口：`@deckrender/sdk/browser`，不要从包根路径导入。0.5.0 之前同一入口叫 `@deckflow/deckrender/browser`。
 - 鉴权：传 DeckFlow **用户 token**，推荐使用 `getToken`；禁止把长期应用 API Key 写进前端。
 - 网络：业务域名必须通过 API、上传存储和结果存储的 CORS 校验，详见本文末尾。
 - 当前没有取消任务 API。`dispose()` 只释放预览资源，不会取消已经提交的云端任务。
@@ -13,7 +13,7 @@
 ## 2. 安装
 
 ```bash
-npm install --omit=optional @deckflow/deckrender@^0.3.0
+npm install --omit=optional @deckrender/sdk
 ```
 
 `--omit=optional` 可以避免前端项目安装本地渲染所需的原生依赖。
@@ -31,7 +31,7 @@ import {
   type BrowserProgressEvent,
   type ImageFormat,
   type TargetFormat,
-} from '@deckflow/deckrender/browser';
+} from '@deckrender/sdk/browser';
 
 const apiBase = import.meta.env.VITE_DECKFLOW_API_BASE?.trim();
 
@@ -258,7 +258,7 @@ const result = await deckRenderer.render({
 建议前端根据输入扩展名限制目标选项：
 
 ```ts
-import type { TargetFormat } from '@deckflow/deckrender/browser';
+import type { TargetFormat } from '@deckrender/sdk/browser';
 
 const targetsByExtension: Record<string, readonly TargetFormat[]> = {
   pptx: ['image', 'pdf', 'video'],
@@ -364,7 +364,7 @@ await deckRenderer.render({
 ## 9. 错误处理
 
 ```ts
-import { isDeckRenderError } from '@deckflow/deckrender/browser';
+import { isDeckRenderError } from '@deckrender/sdk/browser';
 
 try {
   const result = await renderDocument({ file, format: 'image' });

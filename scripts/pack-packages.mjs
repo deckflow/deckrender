@@ -4,7 +4,7 @@
  *
  * - `deckrender` is the command line. It carries the whole build (CLI plus the
  *   root and `/browser` entries, so existing `import 'deckrender'` code keeps
- *   working), with the root package.json's dependencies, bin and version.
+ *   working), with the root package.json's dependencies, bin, version and README.
  * - `@deckrender/sdk` is the TypeScript SDK: the root and `/browser` entries
  *   only, without the CLI or its terminal dependencies. Its README comes from
  *   packages/sdk/README.md.
@@ -66,8 +66,7 @@ const packages = {
       optionalDependencies: manifest.optionalDependencies,
     },
     files: manifest.files,
-    readme: async () =>
-      (await fs.readFile(path.join(root, 'README.md'), 'utf8')).replaceAll(manifest.name, CLI_NAME),
+    readme: () => fs.readFile(path.join(root, 'README.md'), 'utf8'),
   },
   [SDK_NAME]: {
     manifest: {

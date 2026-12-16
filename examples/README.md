@@ -70,7 +70,7 @@ deckrender formats --json | jq -r '.matrix.docx | to_entries[] | select(.value.s
 ## Library
 
 ```ts
-import { render } from '@deckflow/deckrender';
+import { render } from '@deckrender/sdk';
 
 const result = await render({
   input: 'deck.pptx',
@@ -87,7 +87,7 @@ console.log(result.pages);   // total pages, before --pages filtering
 Reuse configuration across renders and surface warnings:
 
 ```ts
-import { createRenderer } from '@deckflow/deckrender';
+import { createRenderer } from '@deckrender/sdk';
 
 const renderer = createRenderer({
   apiKey: process.env.DECKFLOW_API_KEY,
@@ -102,7 +102,7 @@ for (const file of files) {
 Handle failures by code:
 
 ```ts
-import { render, isDeckRenderError } from '@deckflow/deckrender';
+import { render, isDeckRenderError } from '@deckrender/sdk';
 
 try {
   await render({ input: 'report.pdf', format: 'video' });
@@ -118,7 +118,7 @@ try {
 Ask what is possible without rendering:
 
 ```ts
-import { supportedTargets, findRoute } from '@deckflow/deckrender';
+import { supportedTargets, findRoute } from '@deckrender/sdk';
 
 supportedTargets('docx');          // ['image', 'pdf']
 findRoute('docx', 'image')?.kind;  // 'derived'

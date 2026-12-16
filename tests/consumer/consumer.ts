@@ -1,4 +1,4 @@
-import { createRenderer, render, type RenderEngine } from '@deckflow/deckrender';
+import { createRenderer, render, type RenderEngine } from 'deckrender';
 
 declare const engine: RenderEngine;
 void engine;
