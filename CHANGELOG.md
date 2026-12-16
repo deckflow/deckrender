@@ -6,6 +6,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
 ### Changed
 
 - Replace the deprecated `@deckflow/office2html@0.2.1` optional dependency with `@deckflow/deck2html@0.8.0`, the same converter under its new name. Every version of `@deckflow/office2html` is now marked deprecated on npm. The HTML output contract is unchanged.
@@ -233,7 +235,8 @@ output and diffs the result against the documented matrix. Several conversions
 that looked plausible from the type definitions turned out not to work, so the
 matrix reflects measurement rather than inference.
 
-[Unreleased]: https://github.com/deckflow/deckrender/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/deckflow/deckrender/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/deckflow/deckrender/compare/v0.3.2...v0.5.0
 [0.3.2]: https://github.com/deckflow/deckrender/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/deckflow/deckrender/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/deckflow/deckrender/compare/v0.2.1...v0.3.0

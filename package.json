@@ -1,6 +1,6 @@
 {
   "name": "@deckflow/deckrender",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video. One command, predictable output.",
   "type": "module",
   "main": "./dist/index.js",
