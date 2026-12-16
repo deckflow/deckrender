@@ -8,7 +8,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
-- `scripts/pack-short-package.mjs` packs the unscoped `deckrender` package from the current build: the same release as `@deckflow/deckrender` under the short name, so `npm install -g deckrender` and `npx deckrender` install the full CLI and SDK without depending on the scoped package.
+- `scripts/pack-packages.mjs` packs the published packages from the current build, both at the root package.json's version:
+  - `deckrender`, the command line, also exports the root and `/browser` SDK entries so `import 'deckrender'` keeps working;
+  - `@deckrender/sdk`, the TypeScript SDK, contains the root and `/browser` entries only, without the CLI or its terminal dependencies (`chalk`, `commander`, `ora`, `open`).
 
 ## [0.5.0] - 2026-12-16
 
