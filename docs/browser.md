@@ -1,6 +1,6 @@
 # Browser SDK
 
-Use `@deckflow/deckrender/browser` in browser applications. The SDK runs in the
+Use `@deckrender/sdk/browser` in browser applications. The SDK runs in the
 browser; document conversion runs in the DeckFlow cloud. The existing package
 root remains the Node.js API. No Node polyfills or `@types/node` are needed by
 browser consumers.
@@ -11,10 +11,11 @@ It is framework-independent: React, Vue, and other frameworks use the same API.
 
 ## Install and render
 
-The browser entry is available starting with DeckRender 0.3.0:
+The SDK package is `@deckrender/sdk` (0.5.0 or later). Before 0.5.0 the same entry
+shipped as `@deckflow/deckrender/browser`.
 
 ```sh
-npm install --omit=optional @deckflow/deckrender@^0.3.0
+npm install --omit=optional @deckrender/sdk
 ```
 
 To test a development checkout from another project:
@@ -32,7 +33,7 @@ Skipping optional dependencies avoids installing native local-rendering tools.
 If the same installation also uses the Node local engine, keep those dependencies.
 
 ```ts
-import { createRenderer } from '@deckflow/deckrender/browser';
+import { createRenderer } from '@deckrender/sdk/browser';
 
 const renderer = createRenderer({
   // Implement this in your application's authentication layer. The returned

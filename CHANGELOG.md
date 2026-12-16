@@ -6,11 +6,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-16
+
+### Changed
+
+- DeckRender is published as two packages, both at the same version: `deckrender`, the command line (`npm install -g deckrender`, `npx deckrender`), and `@deckrender/sdk`, the TypeScript SDK with its root and `/browser` entries. `deckrender` also exports both entries, so `import 'deckrender'` keeps working. `@deckflow/deckrender` is no longer published; its last release is 0.4.1.
+- The repository's root package is now `deckrender`. The release workflow packs both packages and publishes `@deckrender/sdk` and then `deckrender`, each with provenance, skipping any version already on npm.
+- The README, docs and examples install the CLI as `deckrender` and import the SDK from `@deckrender/sdk`. The hint shown when the local converter is missing now names those packages.
+
 ### Added
 
-- `scripts/pack-packages.mjs` packs the published packages from the current build, both at the root package.json's version:
-  - `deckrender`, the command line, also exports the root and `/browser` SDK entries so `import 'deckrender'` keeps working;
-  - `@deckrender/sdk`, the TypeScript SDK, contains the root and `/browser` entries only, without the CLI or its terminal dependencies (`chalk`, `commander`, `ora`, `open`).
+- `scripts/pack-packages.mjs` packs both packages from the current build. `@deckrender/sdk` leaves out the CLI and its terminal-only dependencies (`chalk`, `commander`, `ora`, `open`), and packing fails if the SDK bundle imports a package the SDK does not declare.
 
 ## [0.5.0] - 2026-12-16
 
@@ -241,7 +247,8 @@ output and diffs the result against the documented matrix. Several conversions
 that looked plausible from the type definitions turned out not to work, so the
 matrix reflects measurement rather than inference.
 
-[Unreleased]: https://github.com/deckflow/deckrender/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/deckflow/deckrender/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/deckflow/deckrender/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/deckflow/deckrender/compare/v0.3.2...v0.5.0
 [0.3.2]: https://github.com/deckflow/deckrender/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/deckflow/deckrender/compare/v0.3.0...v0.3.1

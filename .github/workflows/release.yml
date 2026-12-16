@@ -49,33 +49,31 @@ jobs:
 
       # The deck2html wrapper and its platform runtimes are released upstream.
       # test:packaging above verifies the exact wrapper version we depend on;
-      # this workflow publishes only DeckRender.
-      # A version already on npm is not a failure: the tag may have been pushed
-      # after a manual publish, or re-pushed to rerun the checks. Publishing is
-      # the only step here that cannot be repeated, so it is the only one that
-      # needs the guard.
-      - name: Check whether this version is already published
-        id: published
-        run: |
-          NAME=$(node -p "require('./package.json').name")
-          VERSION=$(node -p "require('./package.json').version")
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            echo "already=true" >> "$GITHUB_OUTPUT"
-            echo "$NAME@$VERSION is already on npm — skipping publish."
-          else
-            echo "already=false" >> "$GITHUB_OUTPUT"
-            echo "$NAME@$VERSION is not on npm yet."
-          fi
+      # this workflow publishes only DeckRender's own packages, both packed from
+      # the build above by the same script used for local verification.
+      - name: Pack deckrender and @deckrender/sdk
+        run: node scripts/pack-packages.mjs --pack-destination "$RUNNER_TEMP/packages"
 
+      # SDK first, then the CLI. A version already on npm is not a failure: the
+      # tag may have been pushed after a manual publish, or re-pushed to rerun the
+      # checks. Publishing is the only step here that cannot be repeated, so it is
+      # the only one that needs the guard.
       - name: Publish to npm
-        if: steps.published.outputs.already == 'false'
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then
             echo "::error::NPM_TOKEN is not configured, so this release cannot be published."
-            echo "Create an Automation token at npmjs.com and add it with:"
+            echo "Create a token with publish access to deckrender and @deckrender/sdk, then add it with:"
             echo "  gh secret set NPM_TOKEN -R ${{ github.repository }}"
             exit 1
           fi
-          pnpm publish --access public --no-git-checks --provenance
+          VERSION=$(node -p "require('./package.json').version")
+          for entry in "@deckrender/sdk deckrender-sdk" "deckrender deckrender"; do
+            set -- $entry
+            if npm view "$1@$VERSION" version >/dev/null 2>&1; then
+              echo "$1@$VERSION is already on npm — skipping."
+              continue
+            fi
+            npm publish "$RUNNER_TEMP/packages/$2-$VERSION.tgz" --access public --provenance
+          done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

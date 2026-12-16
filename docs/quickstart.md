@@ -3,13 +3,13 @@
 ## Install
 
 ```bash
-npx -y @deckflow/deckrender@latest deck.pptx
+npx -y deckrender@latest deck.pptx
 ```
 
 Or install it on your PATH:
 
 ```bash
-npm install -g @deckflow/deckrender
+npm install -g deckrender
 deckrender --version
 ```
 
@@ -22,7 +22,7 @@ deckrender config set engine local
 deckrender deck.pptx -o frames/
 ```
 
-For a smaller cloud-only install, use `npm install -g --omit=optional @deckflow/deckrender`. Enable local rendering later with `npm install -g --include=optional @deckflow/deckrender`; only the current OS/CPU binary is installed. No binaries are downloaded during rendering.
+For a smaller cloud-only install, use `npm install -g --omit=optional deckrender`. Enable local rendering later with `npm install -g --include=optional deckrender`; only the current OS/CPU binary is installed. No binaries are downloaded during rendering.
 
 See [engines.md](engines.md) for dependency resolution and privacy details.
 

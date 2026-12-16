@@ -35,20 +35,20 @@ Local image/PDF routes use:
 
 ```bash
 # No deck2html binary or other optional local dependencies:
-npm install -g --omit=optional @deckflow/deckrender
+npm install -g --omit=optional deckrender
 
 # Enable local dependencies later, including only this machine's binary:
-npm install -g --include=optional @deckflow/deckrender
+npm install -g --include=optional deckrender
 
 # The equivalent lightweight installation with pnpm:
-pnpm add -g --no-optional @deckflow/deckrender
+pnpm add -g --no-optional deckrender
 # Enable local dependencies again:
-pnpm add -g @deckflow/deckrender
+pnpm add -g deckrender
 ```
 
 Both npm's `--omit=optional` and pnpm's `--no-optional` leave the converter entry package and its platform runtime uninstalled.
 
-For an SDK project, omit `-g`. If you only need local HTML or PDF rendering, start with `--omit=optional` and explicitly add the required libraries (for example `npm install --omit=optional playwright-core@1.55.1` for HTML capture; add `pdfjs-dist@4.8.69` for PDF rasterization). This does not install `deck2html`.
+For an SDK project, install `@deckrender/sdk` without `-g`; it declares the same optional dependencies. If you only need local HTML or PDF rendering, start with `--omit=optional` and explicitly add the required libraries (for example `npm install --omit=optional playwright-core@1.55.1` for HTML capture; add `pdfjs-dist@4.8.69` for PDF rasterization). This does not install `deck2html`.
 
 The main npm tarball contains no platform binaries, and source checkouts use the same registry dependencies as consumers. DeckRender has no install hook, and no render operation runs an installer. `@deckflow/deck2html` has a `postinstall` script that only checks its platform package is present; it downloads nothing, and `--ignore-scripts` skips it without affecting rendering. Do not configure pnpm's `supportedArchitectures` for extra platforms unless a multi-platform installation is intentional.
 
@@ -129,7 +129,7 @@ Local PDF output is printed from the `deck2html` HTML deck and merged page-by-pa
 ## SDK
 
 ```ts
-import { render } from '@deckflow/deckrender';
+import { render } from '@deckrender/sdk';
 
 const result = await render({
   input: 'deck.pptx',

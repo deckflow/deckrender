@@ -13,7 +13,7 @@ const { build } = createRequire(require.resolve('tsup'))('esbuild');
 const dir = await mkdtemp(path.join(tmpdir(), 'deckrender-browser-consumer-'));
 try {
   // No node_modules dependencies or @types/node in this isolated consumer.
-  const pkg = path.join(dir, 'node_modules/@deckflow/deckrender');
+  const pkg = path.join(dir, 'node_modules/@deckrender/sdk');
   await mkdir(path.join(pkg, 'dist/browser'), { recursive: true });
   for (const file of ['package.json', 'dist/browser/index.js', 'dist/browser/index.d.ts']) {
     await copyFile(path.join(root, file), path.join(pkg, file));
@@ -28,7 +28,7 @@ try {
   );
   const built = await build({
     stdin: {
-      contents: 'export { createRenderer, render } from "@deckflow/deckrender/browser";',
+      contents: 'export { createRenderer, render } from "@deckrender/sdk/browser";',
       resolveDir: dir,
       loader: 'ts',
     },

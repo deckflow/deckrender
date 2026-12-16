@@ -95,7 +95,7 @@ async function verifyInstall({ name, manager, main, omit }) {
         name: 'deckrender-install-test',
         version: '0.0.0',
         private: true,
-        dependencies: { '@deckflow/deckrender': `file:${main.filename}` },
+        dependencies: { deckrender: `file:${main.filename}` },
       },
       null,
       2
@@ -125,7 +125,7 @@ async function verifyInstall({ name, manager, main, omit }) {
   );
 
   const consumerRequire = createRequire(path.join(installRoot, 'package.json'));
-  const deckrenderManifest = consumerRequire.resolve('@deckflow/deckrender/package.json');
+  const deckrenderManifest = consumerRequire.resolve('deckrender/package.json');
   const deckrenderRequire = createRequire(deckrenderManifest);
   if (omit) {
     assert.throws(

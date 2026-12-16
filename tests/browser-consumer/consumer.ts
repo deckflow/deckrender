@@ -4,7 +4,7 @@ import {
   isDeckRenderError,
   type BrowserInput,
   type BrowserRenderResult,
-} from '@deckflow/deckrender/browser';
+} from '@deckrender/sdk/browser';
 
 declare const file: File;
 declare const token: string;
