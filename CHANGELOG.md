@@ -16,6 +16,7 @@ The source version is `0.5.1`. Both `deckrender` and `@deckrender/sdk` are curre
 
 ### Added
 
+- The CLI and SDK archives now include separate [CLI](packages/cli/README.md) and [SDK](packages/sdk/README.md) guides. CI checks each installed guide against its source.
 - The [local preview skill](skills/deckrender-preview-pages/SKILL.md), CLI help and quick start explain how to prevent cloud fallback and verify rendered files.
 - `scripts/pack-packages.mjs` packs both packages from the current build. `@deckrender/sdk` leaves out the CLI and its terminal-only dependencies (`chalk`, `commander`, `ora`, `open`), and packing fails if the SDK bundle imports a package the SDK does not declare.
 

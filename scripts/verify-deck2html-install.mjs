@@ -23,11 +23,18 @@ const { target } = await readDeck2htmlPackage(root);
 const temporaryRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'deckrender-packaging-'));
 
 try {
+  // Exercise both packers against the CLI distribution, including its own README.
+  const archive = await run(process.execPath, [
+    'scripts/pack-packages.mjs',
+    '--only',
+    'deckrender',
+    '--pack-destination',
+    temporaryRoot,
+  ]);
+  await run('tar', ['-xzf', archive.trim(), '-C', temporaryRoot]);
   const mainPnpm = await packMain('pnpm');
   const mainNpm = await packMain('npm');
-  console.log(
-    `Verified npm and pnpm DeckRender tarballs: only ${target.name} is declared for deck2html.`
-  );
+  console.log(`Verified npm and pnpm DeckRender tarballs: only ${target.name} is declared for deck2html.`);
 
   await verifyWrapperTarball();
 
@@ -148,16 +155,26 @@ async function verifyInstall({ name, manager, main, omit }) {
 
 async function packMain(manager) {
   const destination = path.join(temporaryRoot, `main-${manager}`);
+  const cliRoot = path.join(temporaryRoot, 'package');
   await fs.mkdir(destination);
   const packed = await readPacked(
-    await run(manager, [
-      'pack',
-      '--json',
-      manager === 'pnpm' ? '--config.ignore-scripts=true' : '--ignore-scripts',
-      '--pack-destination',
-      destination,
-    ]),
+    await run(
+      manager,
+      [
+        'pack',
+        '--json',
+        manager === 'pnpm' ? '--config.ignore-scripts=true' : '--ignore-scripts',
+        '--pack-destination',
+        destination,
+      ],
+      cliRoot
+    ),
     destination
+  );
+  assert.equal(
+    await run('tar', ['-xOf', packed.filename, 'package/README.md']),
+    await fs.readFile(path.join(root, 'packages/cli/README.md'), 'utf8'),
+    `${manager} must pack the CLI guide.`
   );
   for (const file of ['dist/index.js', 'dist/cli.js', 'dist/browser/index.js', 'dist/browser/index.d.ts']) {
     assert(

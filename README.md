@@ -12,6 +12,8 @@ Use `--engine local` to prevent cloud fallback. This reads the supplied input an
 
 ## Quick start
 
+See the [CLI guide](packages/cli/README.md) for shell examples and the [SDK guide](packages/sdk/README.md) for Node.js and browser integrations.
+
 Install Node.js 18+ and Chrome or Chromium. Keep npm's optional dependencies enabled. In a new directory, render a self-contained HTML sample locally.
 
 ```sh
@@ -221,6 +223,19 @@ A missing local route stays local-only unsupported and never falls back unless t
 The `--json` envelope, error codes, exit codes and the shared credential file
 format are what other people's scripts depend on. Changing any of them is a
 breaking change; note it in `CHANGELOG.md`.
+
+### Verify the npm packages
+
+This README introduces the project. The CLI and SDK each have a separate package guide in [`packages/cli/README.md`](packages/cli/README.md) and [`packages/sdk/README.md`](packages/sdk/README.md). Use the release packer to put the correct guide in each archive. Running `npm pack` directly at the repository root would include this project overview.
+
+```sh
+pnpm build
+PACK_DIR=$(mktemp -d)
+node scripts/pack-packages.mjs --pack-destination "$PACK_DIR"
+node scripts/verify-distribution.mjs "$PACK_DIR"
+```
+
+The last step installs both archives in separate temporary projects, checks their README files and imports, and renders synthetic inputs locally. It requires npm registry access and Chrome or Chromium.
 
 ## License
 

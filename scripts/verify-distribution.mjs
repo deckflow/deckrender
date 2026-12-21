@@ -15,8 +15,13 @@ const instructions = read('skills/' + skill + '/SKILL.md');
 assert.ok(instructions.startsWith('---\nname: ' + skill + '\ndescription: '));
 assert.match(instructions, /description: >-\n  \S[\s\S]+?\n---\n/);
 assert.ok(read('skills/README.md').includes('(' + skill + '/SKILL.md)'));
-for (const file of ['README.md', 'packages/sdk/README.md']) {
+const projectGuide = read('README.md');
+const cliGuide = read('packages/cli/README.md');
+const sdkGuide = read('packages/sdk/README.md');
+assert.equal(new Set([projectGuide, cliGuide, sdkGuide]).size, 3, 'Each audience needs its own README.');
+for (const file of ['README.md', 'packages/cli/README.md', 'packages/sdk/README.md']) {
   assert.ok(read(file).includes('/skills/' + skill + '/SKILL.md'), 'Missing skill link in ' + file);
+  if (file !== 'README.md') assert.ok(projectGuide.includes('(' + file + ')'), 'Missing link to ' + file);
 }
 
 const pdf = await PDFDocument.create();
@@ -46,10 +51,7 @@ for (const name of ['@deckrender/sdk', 'deckrender']) {
     assert.equal(manifest.version, root.version);
     assert.equal(manifest.repository.url, root.repository.url);
     assert.equal(manifest.bin?.deckrender, cli ? 'dist/cli.js' : undefined);
-    assert.equal(
-      readFileSync(path.join(pkg, 'README.md'), 'utf8'),
-      read(cli ? 'README.md' : 'packages/sdk/README.md')
-    );
+    assert.equal(readFileSync(path.join(pkg, 'README.md'), 'utf8'), cli ? cliGuide : sdkGuide);
     const smoke = `
       import assert from 'node:assert/strict';
       import { render, VERSION } from 'NAME';
@@ -88,7 +90,7 @@ for (const name of ['@deckrender/sdk', 'deckrender']) {
       checkPng(result, 'preview.png');
       const task =
         'deckrender report.pdf --engine local --format image --image-format png --page 1 --width 640 -o thumb.png --json';
-      for (const source of [instructions, read('README.md')]) assert.ok(source.includes(task));
+      for (const source of [instructions, projectGuide, cliGuide]) assert.ok(source.includes(task));
       const preview = JSON.parse(run(bin, task.split(' ').slice(1)));
       assert.equal(preview.ok, true);
       assert.equal(preview.engine, 'local');

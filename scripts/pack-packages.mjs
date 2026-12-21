@@ -4,7 +4,8 @@
  *
  * - `deckrender` is the command line. It carries the whole build (CLI plus the
  *   root and `/browser` entries, so existing `import 'deckrender'` code keeps
- *   working), with the root package.json's dependencies, bin, version and README.
+ *   working), with the root package.json's dependencies, bin and version.
+ *   Its README comes from packages/cli/README.md.
  * - `@deckrender/sdk` is the TypeScript SDK: the root and `/browser` entries
  *   only, without the CLI or its terminal dependencies. Its README comes from
  *   packages/sdk/README.md.
@@ -66,8 +67,8 @@ const packages = {
       dependencies: manifest.dependencies,
       optionalDependencies: manifest.optionalDependencies,
     },
-    files: manifest.files,
-    readme: () => fs.readFile(path.join(root, 'README.md'), 'utf8'),
+    files: manifest.files.filter((file) => file !== 'README.md'),
+    readme: 'packages/cli/README.md',
   },
   [SDK_NAME]: {
     manifest: {
@@ -95,7 +96,7 @@ const packages = {
       optionalDependencies: manifest.optionalDependencies,
     },
     files: ['dist/index.js', 'dist/index.d.ts', 'dist/browser', ...LICENSE_FILES],
-    readme: () => fs.readFile(path.join(root, 'packages', 'sdk', 'README.md'), 'utf8'),
+    readme: 'packages/sdk/README.md',
   },
 };
 
@@ -115,7 +116,7 @@ async function pack({ manifest: packageManifest, files, readme }) {
     for (const entry of files) {
       await fs.cp(path.join(root, entry), path.join(staging, entry), { recursive: true });
     }
-    await fs.writeFile(path.join(staging, 'README.md'), await readme());
+    await fs.copyFile(path.join(root, readme), path.join(staging, 'README.md'));
     await fs.writeFile(path.join(staging, 'package.json'), `${JSON.stringify(packageManifest, null, 2)}\n`);
 
     const { stdout } = await run(
