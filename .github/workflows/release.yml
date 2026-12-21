@@ -51,6 +51,12 @@ jobs:
 
   publish:
     needs: verify
+    # Both archives must pass verification. They have no dependency on one
+    # another and each has its own npm publisher authorization.
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [deckrender-sdk, deckrender]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -75,9 +81,14 @@ jobs:
       # Both npm packages must trust deckflow/deckrender's release.yml for direct publishing.
       - name: Check both archives and registry versions before publishing
         run: node scripts/plan-release.mjs "$RUNNER_TEMP/packages" "$GITHUB_REF_NAME" > "$RUNNER_TEMP/pending"
-      - name: Publish missing versions with OIDC
+      - name: Publish the verified archive with OIDC
+        env:
+          PREFIX: ${{ matrix.package }}
         run: |
           set -euo pipefail
-          while IFS= read -r archive; do
+          archive="$PREFIX-${GITHUB_REF_NAME#v}.tgz"
+          if grep -Fxq -- "$archive" "$RUNNER_TEMP/pending"; then
             npm publish "$RUNNER_TEMP/packages/$archive" --registry=https://registry.npmjs.org/ --access public --provenance --ignore-scripts
-          done < "$RUNNER_TEMP/pending"
+          else
+            echo "$archive is already published."
+          fi

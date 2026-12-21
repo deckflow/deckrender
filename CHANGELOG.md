@@ -6,12 +6,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-The source version is `0.5.1`. Both `deckrender` and `@deckrender/sdk` are currently at `0.5.0` on npm.
+## [0.5.1] - 2026-12-21
 
 ### Changed
 
 - DeckRender is published as two packages, both at the same version: `deckrender`, the command line (`npm install -g deckrender`, `npx deckrender`), and `@deckrender/sdk`, the TypeScript SDK with its root and `/browser` entries. `deckrender` also exports both entries, so `import 'deckrender'` keeps working. `@deckflow/deckrender` is no longer published; its last release is 0.4.1.
-- The root package is now `deckrender`. The tag workflow verifies both archives, installs them in a clean project and publishes missing versions with npm trusted publishing (OIDC), SDK first.
+- The root package is now `deckrender`. The tag workflow verifies both archives, installs them in a clean project and publishes missing versions with npm trusted publishing (OIDC). The CLI and SDK have independent publishing jobs.
 - The README, docs and examples install the CLI as `deckrender` and import the SDK from `@deckrender/sdk`. The hint shown when the local converter is missing now names those packages.
 
 ### Added
@@ -249,7 +249,8 @@ output and diffs the result against the documented matrix. Several conversions
 that looked plausible from the type definitions turned out not to work, so the
 matrix reflects measurement rather than inference.
 
-[Unreleased]: https://github.com/deckflow/deckrender/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/deckflow/deckrender/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/deckflow/deckrender/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/deckflow/deckrender/compare/v0.3.2...v0.5.0
 [0.3.2]: https://github.com/deckflow/deckrender/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/deckflow/deckrender/compare/v0.3.0...v0.3.1
