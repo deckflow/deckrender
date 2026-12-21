@@ -86,9 +86,7 @@ Error: Rendering .xlsx to pdf is coming soon — not supported yet.
 The distinction from `unsupported_format` matters: one is worth waiting for, the
 other means find another approach. `deckrender formats` marks these `soon`.
 
-Rendering happens in the cloud, so this code always points upstream. DeckRender
-will not fill the gap locally with an approximation — see
-[the roadmap](roadmap.md#rendering-is-the-clouds-job).
+Check [engine boundaries](roadmap.md#engine-boundaries) before changing engines. A missing local route never authorizes a cloud upload.
 
 ## Common cases
 
@@ -185,9 +183,4 @@ before starting another job.
 `scripts/conformance.mjs` retries once and labels the result flaky, so the
 project's own matrix check tolerates this without hiding it.
 
-A backend task that ends in `failed` surfaces as `render_error` with the backend's own message and the task id:
-
-```
-Error: Task convertor.ppt2image failed: unsupported embedded font
-  Inspect the task with: decktools task get task_abc123
-```
+A failed cloud task returns `render_error`. Keep the task ID for private troubleshooting. If you [report a rendering issue](https://github.com/deckflow/deckrender/issues), include the input format, requested output and sanitized error message. Omit credentials, signed URLs and customer documents.

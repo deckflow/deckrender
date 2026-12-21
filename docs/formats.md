@@ -25,7 +25,7 @@ deckrender formats --json   # machine-readable, includes the backend task chain
 
 Image output supports `png`, `jpg` and `webp`.
 
-**🕓** means the DeckFlow cloud cannot convert it yet. Those fail with `not_implemented` and a message naming the missing backend task, rather than pretending the combination is impossible. What each one waits on is listed under [Coming soon](roadmap.md#coming-soon) in the roadmap.
+**🕓** means the DeckFlow cloud cannot convert it yet. Those fail with `not_implemented` and a message naming the missing backend task, rather than pretending the combination is impossible. What each one waits on is listed under [cloud requirements](roadmap.md#cloud-upstream-asks) in the roadmap.
 
 Every ✅ in this table is a cloud conversion. A cloud gap is not concealed by the local matrix.
 
@@ -124,7 +124,7 @@ They are deliberately not backed by the first-page preview iWork embeds in every
 document. That preview is a thumbnail, not a render — one page, at whatever size
 iWork happened to save — and answering `--format pdf` with it would report
 success for something the user did not ask for. A converter upstream is the only
-fix, and it is on the [roadmap](roadmap.md#coming-soon).
+fix, and it is on the [roadmap](roadmap.md#cloud-upstream-asks).
 
 In the meantime, export to PDF, PPTX or DOCX from Pages or Numbers and render that.
 

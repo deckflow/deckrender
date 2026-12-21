@@ -149,7 +149,7 @@ The backend remains responsible for authorization and guest rate limiting.
 
 Never put a long-lived application API key in a frontend bundle. When your
 application only has such a key, use an authenticated server integration. A custom
-`apiBase` must be an absolute HTTP(S) DeckTools-compatible API root without a query
+`apiBase` must be an absolute HTTP(S) URL for the cloud conversion API without a query
 or fragment, **not** an
 arbitrary render endpoint. For a same-origin proxy use, for example,
 `new URL('/api/deckops', window.location.origin).href`; enforce user/space/task

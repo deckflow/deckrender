@@ -9,11 +9,11 @@ deckrender formats --engine cloud   # inspect routes without submitting a file
 deckrender auth login       # opt in when you need more
 ```
 
-Nothing prompts for credentials up front. If the backend returns `401` mid-render, the browser login opens and the request retries automatically.
+If the service rejects saved credentials, DeckRender warns you and retries in guest mode. See [how to resolve a rejected credential](errors.md#a-rejected-credential-falls-back-to-guest-mode).
 
 ## Credentials are shared across DeckFlow
 
-Credentials live in `~/.deckflow/credentials` and are shared by every DeckFlow CLI. Log in through DeckRender and DeckHTML uses the same token; log in through DeckHTML and DeckRender picks it up.
+DeckRender reads and writes `~/.deckflow/credentials`. Other DeckFlow tools that use this file can share the saved credentials.
 
 ```bash
 deckrender auth login
@@ -25,10 +25,9 @@ Both write to the shared file. Writes are merged, so keys another tool stored th
 If your machine is already configured for another DeckFlow tool, DeckRender finds it:
 
 - `DECKHTML_API_KEY` in the environment
-- a token stored by `decktools login` in the shared `~/.deckflow/credentials`
+- a token saved in the shared `~/.deckflow/credentials` file
 
-Legacy `~/.deckops/config.json` is no longer a runtime fallback. Run the new
-DeckOps `config migrate` once to merge legacy credentials before switching.
+DeckRender ignores the legacy `~/.deckops/config.json` file. Run `deckrender auth login` to sign in and `deckrender auth status` to verify the active credentials.
 
 ## Resolution order
 
@@ -173,7 +172,7 @@ Rules for implementors:
 
 ### Login flow
 
-Byte-for-byte compatible with the DeckTools CLI, so a token obtained by any tool works in all of them:
+When you run `deckrender auth login`, the browser redirects to a local callback after you sign in.
 
 ```
 GET {apiBase minus /v1}/cli/auth?redirect_url=http://localhost:3737
