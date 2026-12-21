@@ -7,7 +7,7 @@ deckrender <command> [options]
 
 `<input>` is a file path, an `http(s)` URL, or `-` for stdin. One input per invocation.
 
-Cloud rendering is the default. It can upload documents and use credits. For local-only jobs, pass `--engine local` on every invocation. Check the [engine guide](https://docs.deckflow.com/deckrender/engines) before choosing a route.
+Cloud rendering is the default. It can upload documents and use credits. For local-only jobs, pass `--engine local` on every invocation. Check the [engine guide](engines.md) before choosing a route.
 
 ## Render options
 

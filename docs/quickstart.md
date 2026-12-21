@@ -1,6 +1,6 @@
 # Quick start
 
-[Online guide](https://docs.deckflow.com/deckrender/quick-start) · [CLI reference](https://docs.deckflow.com/deckrender/cli) · [Node.js SDK](https://docs.deckflow.com/deckrender/sdk/node)
+[Product overview](../README.md) · [CLI reference](cli.md) · [Node.js SDK](../packages/sdk/README.md)
 
 **Cloud is the default engine.** Cloud conversions can upload documents and intermediates and consume quota. Automatic mode can fall back to cloud. The following examples use `--engine local` to prevent uploads to DeckFlow. Local HTML may still load URLs referenced in the document.
 

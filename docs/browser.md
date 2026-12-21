@@ -6,8 +6,8 @@ root remains the Node.js API. No Node polyfills or `@types/node` are needed by
 browser consumers.
 
 Confirm that the user permits upload and potential cloud usage charges before starting a conversion.
-For local rendering, use the [Node.js SDK](https://docs.deckflow.com/deckrender/sdk/node) with
-`engine: 'local'`. See also the [browser guide](https://docs.deckflow.com/deckrender/sdk/browser).
+For local rendering, use the [Node.js SDK](../packages/sdk/README.md) with
+`engine: 'local'`.
 
 This entry requires a modern browser in a secure context (HTTPS or localhost).
 Importing it during SSR is safe, but call its browser rendering API on the client.

@@ -2,7 +2,7 @@
 
 > Render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video.
 
-The default engine is cloud. It may upload files and consume credits. For local previews follow the [quick start](https://docs.deckflow.com/deckrender/quick-start) or [preview skill](../skills/deckrender-preview-pages/SKILL.md).
+The default engine is cloud. It may upload files and consume credits. For local previews follow the [quick start](quickstart.md) or [preview skill](../skills/deckrender-preview-pages/SKILL.md).
 
 ```bash
 deckrender formats --engine local
