@@ -49,7 +49,7 @@ deckrender slides.pptx --engine local --format image --image-format png --pages 
 deckrender slides.pptx --engine local --format pdf -o slides.pdf --json
 ```
 
-DeckRender uses the [Apache 2.0 license](https://github.com/deckflow/deckrender/blob/main/LICENSE). Local PPTX conversion also requires the optional [`@deckflow/deck2html` runtime](https://github.com/deckflow/deck2html) under its [own license](https://github.com/deckflow/deck2html/blob/main/LICENSE). Free mode can show placeholders for native charts. Check the result for missing fonts and chart differences.
+DeckRender uses the [Apache 2.0 license](https://github.com/deckflow/deckrender/blob/main/LICENSE). Local PPTX conversion also requires the optional [`@deckflow/deck2html` runtime](https://www.npmjs.com/package/@deckflow/deck2html) under its [own license](https://www.npmjs.com/package/@deckflow/deck2html?activeTab=code). Free mode can show placeholders for native charts. Check the result for missing fonts and chart differences.
 
 ## Use the CLI in a script or agent
 
@@ -60,3 +60,7 @@ DeckRender uses the [Apache 2.0 license](https://github.com/deckflow/deckrender/
 For new Node.js or browser integrations, use [`@deckrender/sdk`](https://www.npmjs.com/package/@deckrender/sdk). The browser entry performs conversions in the cloud. Existing JavaScript imports from `deckrender` remain available.
 
 [Project overview](https://github.com/deckflow/deckrender) · [CLI reference](https://github.com/deckflow/deckrender/blob/main/docs/cli.md) · [Errors](https://github.com/deckflow/deckrender/blob/main/docs/errors.md) · [Changelog](https://github.com/deckflow/deckrender/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/deckflow/deckrender/issues)
+
+## Report a conversion problem
+
+For [`@deckflow/deck2html`](https://www.npmjs.com/package/@deckflow/deck2html) issues encountered in DeckRender, use the [conversion issue form](https://github.com/deckflow/deckrender/issues/new?template=deck2html.yml). Include the versions, file type and steps. Keep licenses, keys and private documents out of the report.

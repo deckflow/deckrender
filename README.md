@@ -36,6 +36,8 @@ deckrender slides.pptx --engine local --format pdf -o slides.pdf
 
 PPTX conversion uses the optional `@deckflow/deck2html` package and its platform-specific runtime. Objects requiring a deck2html license, such as native charts, may appear as placeholders. See [local setup and limitations](https://github.com/deckflow/deckrender/blob/main/docs/engines.md). For a cloud-only installation, use `npm install -g --omit=optional deckrender`. Reinstall with `--include=optional` to restore local dependencies. Rendering never downloads a missing converter.
 
+[Report a DeckRender conversion issue](https://github.com/deckflow/deckrender/issues/new?template=deck2html.yml). Include your OS, versions and a sanitized example. Omit license keys and private files.
+
 ## More ways to use DeckRender
 
 | Task                                              | Entry point                                                                                                                                                                                |
