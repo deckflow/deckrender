@@ -1,104 +1,49 @@
 # DeckRender
 
-> Render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video.
+Turn slides into preview images, export a PDF, or make a video from a supported presentation. For local processing, check `deckrender formats --engine local` and pass `--engine local` when rendering. Automatic mode can fall back to the cloud.
 
-DeckRender turns supported document and web inputs into images, PDFs, or videos through one predictable CLI and TypeScript contract. Use it to move visual document work out of one-off desktop steps and into repeatable software workflows.
+For file properties, use [DeckProbe](https://github.com/deckflow/deckprobe). For editing slides or Word documents, use [DeckUse](https://github.com/deckflow/deckuse).
 
-It ships two interchangeable engines: a Community engine that renders supported formats on your machine, and the existing DeckFlow cloud engine with a wider matrix. Run `deckrender formats --engine local|cloud`, or read [the matrices](#supported-formats) below.
+## Choose where to render
 
-```bash
-deckrender deck.pptx -o deck.png
-deckrender deck.pptx -o deck.pdf
-deckrender deck.pptx -o deck.mp4
-```
+**The default engine is cloud.** Cloud rendering uploads documents and intermediates to DeckFlow. Guest access works without a key. Depending on your account, jobs may consume quota or credits. Confirm permission before sending a file.
 
-It is to documents what `ffmpeg` is to media: one command, a small set of flags, predictable output. It deliberately does **not** parse content, extract text, or edit files — those belong to other tools in the [DeckFlow](https://github.com/deckflow) family.
-
-## Where it creates value
-
-- **Product previews and delivery** — turn document pages and slides into visual
-  artifacts that web and mobile products can display.
-- **AI vision pipelines** — create page or slide images for multimodal models
-  and document-understanding workflows.
-- **Automated publishing** — generate images, PDFs, or videos from scripts and
-  CI when the selected input/output route supports them.
-- **Review handoffs** — produce concrete visual artifacts that people or agents
-  can inspect before downstream delivery.
-
-## Install
-
-```bash
-npx -y deckrender@latest deck.pptx
-```
-
-```bash
-npm install -g deckrender
-```
-
-For the TypeScript SDK, install `@deckrender/sdk` instead (see [Use it as a library](#use-it-as-a-library)).
-
-Requires Node.js 18 or newer.
-
-For Community/local rendering, install Chrome or Chromium. DeckRender has one optional converter dependency, `@deckflow/deck2html@0.8.0`; that package installs the matching platform runtime. DeckRender does not maintain the platform mapping or bundle/republish the binaries. See [Local engine setup](docs/engines.md#local-engine-setup).
-
-Only the current OS/CPU binary is installed, as selected by `@deckflow/deck2html`. Cloud-only and browser-only users can skip optional local dependencies with `npm install -g --omit=optional deckrender` (or `npm install --omit=optional @deckrender/sdk` for the SDK). To enable local rendering later, reinstall with `--include=optional`. pnpm users can omit local dependencies with `pnpm add --no-optional`.
-
-For cloud-only installs, npm's `--omit=optional` and pnpm's `--no-optional` leave the converter entry package and its platform runtime uninstalled.
-
-`deck2html` is resolved only for local PPTX conversion; cloud, browser, HTML, and PDF routes do not need it. Rendering never runs a package installer or downloads a missing binary automatically.
+Use `--engine local` to prevent cloud fallback. This reads the supplied input and writes output to the selected path. Choose a fresh destination. Local PDF and PPTX rendering requires no DeckFlow credentials. URLs and HTML with external references can still access the network. Use self-contained inputs for offline work.
 
 ## Quick start
 
-Render every slide to PNG. With no `-o`, output lands in a directory named after the input:
+Install Node.js 18+ and Chrome or Chromium. Keep npm's optional dependencies enabled. In a new directory, render a self-contained HTML sample locally.
 
-```bash
-$ deckrender presentation.pptx
-presentation/
+```sh
+npm install -g deckrender
+deckrender --version
+deckrender --help
+deckrender formats --engine local --json
+printf '%s\n' '<!doctype html><title>Preview</title><h1>DeckRender</h1>' | deckrender - --from html --engine local --format image -o preview.png --json
 ```
 
-```
-presentation/
-├── 001.png
-├── 002.png
-└── 003.png
-```
+Open `preview.png` to see the heading “DeckRender”. Expect exit code 0, `ok: true`, `engine: "local"`, `route: ["local.capture"]` and one nonempty file listed in `outputs`. A failed render returns a nonzero status. Inspect the [error code and hint](https://github.com/deckflow/deckrender/blob/main/docs/errors.md) before retrying.
 
-Pick a format, a size, and a page range:
+With your own PDF or presentation, choose one of the following examples.
 
-```bash
-deckrender report.pdf --pages 1-5 --width 2560 -o pages/
-deckrender deck.pptx --format pdf -o deck.pdf
-deckrender page.html -o screenshot.png
-deckrender https://example.com -o screenshot.png
-cat page.html | deckrender - --from html -o screenshot.png
+```sh
+deckrender report.pdf --engine local --format image --image-format png --page 1 --width 640 -o thumb.png --json
+deckrender slides.pptx --engine local --format image --image-format png --pages 1-3 --width 1280 -o frames/ --json
+deckrender slides.pptx --engine local --format pdf -o slides.pdf
 ```
 
-Machine-readable output for scripts and agents:
+PPTX conversion uses the optional `@deckflow/deck2html` package and its platform-specific runtime. Objects requiring a deck2html license, such as native charts, may appear as placeholders. See [local setup and limitations](https://docs.deckflow.com/deckrender/engines). For a cloud-only installation, use `npm install -g --omit=optional deckrender`. Reinstall with `--include=optional` to restore local dependencies. Rendering never downloads a missing converter.
 
-```bash
-$ deckrender deck.pptx --json
-{
-  "ok": true,
-  "input": "deck.pptx",
-  "format": "image",
-  "engine": "cloud",
-  "route": ["convertor.ppt2image"],
-  "pages": 3,
-  "outputs": [
-    { "page": 1, "file": "presentation/001.png", "width": 1920, "height": 1080, "bytes": 184320 }
-  ],
-  "durationMs": 8123
-}
-```
+## More ways to use DeckRender
 
-Keep PPTX/PDF/HTML rendering on the machine:
+| Task | Entry point |
+| --- | --- |
+| Render from a shell or CI | [CLI package](https://www.npmjs.com/package/deckrender) · [CLI reference](https://docs.deckflow.com/deckrender/cli) |
+| Integrate with Node.js | [@deckrender/sdk](https://www.npmjs.com/package/@deckrender/sdk) · [Node.js guide](https://docs.deckflow.com/deckrender/sdk/node) |
+| Convert browser-selected files in the cloud | [Browser SDK](https://docs.deckflow.com/deckrender/sdk/browser) |
+| Guide an agent through local PDF or PPTX previews | [Preview pages skill](https://github.com/deckflow/deckrender/blob/main/skills/deckrender-preview-pages/SKILL.md) · [Installation](https://github.com/deckflow/deckrender/tree/main/skills) |
 
-```bash
-deckrender config set engine local
-deckrender deck.pptx -o frames/
-```
-
-Or choose per invocation with `--engine local|cloud|auto`. `auto` is local-first and prints a warning before falling back to cloud; an explicit `local` choice never uploads or silently falls back.
+[Quick start](https://docs.deckflow.com/deckrender/quick-start) · [Changelog](https://github.com/deckflow/deckrender/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/deckflow/deckrender/issues)
 
 ## Supported formats
 
@@ -178,18 +123,20 @@ console.log(result.route); // ['local.deck2html', 'local.capture']
 console.log(result.outputs); // [{ page: 1, file: 'frames/001.png', ... }]
 ```
 
-Reuse configuration, or swap in your own render backend:
+To reuse a warning handler across calls, select the local engine on each render.
 
 ```ts
-import { createRenderer, type RenderEngine } from '@deckrender/sdk';
+import { createRenderer } from '@deckrender/sdk';
 
 const renderer = createRenderer({
-  apiKey: process.env.DECKFLOW_API_KEY,
   onWarning: (message) => console.warn(message),
 });
+await renderer.render({ input: 'report.pdf', engine: 'local', format: 'image', pages: '1', out: 'page.png' });
 ```
 
 ### Browser applications
+
+Confirm permission to upload the selected file and use cloud credits before starting a browser conversion.
 
 ```ts
 import { createRenderer } from '@deckrender/sdk/browser';
@@ -241,7 +188,7 @@ Cloud rendering is performed through [`@deckflow/decktools-sdk`](https://www.npm
 
 | Engine        | Where rendering runs | What leaves your machine |
 | ------------- | -------------------- | ------------------------ |
-| `local`       | your machine         | no document bytes        |
+| `local`       | your machine         | URLs and linked HTML resources may contact other sites|
 | `cloud`       | DeckFlow cloud       | source and intermediates |
 | `passthrough` | your machine         | nothing                  |
 
@@ -258,10 +205,10 @@ pnpm install
 pnpm check                    # typecheck + lint + unit + integration
 pnpm build && pnpm test:e2e   # e2e drives the built binary
 
-DECKRENDER_E2E=1 pnpm test:cloud    # guest render against the live backend
 DECKRENDER_LOCAL_E2E=1 pnpm test:local  # real Chrome/PDF.js local routes
-pnpm test:conformance              # every format pair; needs credentials
 ```
+
+Live tests upload fixtures and can consume quota. Run `DECKRENDER_E2E=1 pnpm test:cloud` or `pnpm test:conformance` only with approval for cloud use.
 
 The cloud table in `src/core/routes.ts` and local table in `src/engines/local/routes.ts`
 decide what converts to what. Probe the corresponding engine before adding a route — several

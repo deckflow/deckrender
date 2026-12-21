@@ -2,6 +2,8 @@
 
 本文面向 Web 前端。SDK 在浏览器中接收文件，转换任务在 DeckFlow 云端执行，结果以 URL/Blob 返回；不会在前端写本地文件，也不需要 Node.js polyfill。
 
+开始云端转换前，请确认用户允许上传文件并接受可能产生的费用。PDF 原样返回时文件留在内存中。禁止上传时，改用 [Node.js SDK](https://docs.deckflow.com/deckrender/sdk/node) 并显式传入 `engine: 'local'`。默认引擎是云端，`auto` 也可能回退到云端。另见[浏览器 SDK 文档](https://docs.deckflow.com/deckrender/sdk/browser)。
+
 ## 1. 接入前确认
 
 - 运行环境：现代浏览器，页面必须使用 HTTPS 或 `localhost`。

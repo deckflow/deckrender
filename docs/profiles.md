@@ -3,8 +3,8 @@
 A profile is a named bundle of flag defaults. It never changes which backend tasks run — it only pre-fills options, and anything you type wins.
 
 ```bash
-deckrender deck.pptx --profile web -o frames/
-deckrender config set profile web    # make it the default
+deckrender deck.pptx --engine local --profile presentation -o frames/
+deckrender config set profile presentation    # make it the default
 ```
 
 ## Built-in profiles
@@ -27,18 +27,18 @@ profile defaults  <  ~/.deckrender/config.json  <  command-line flags
 ```
 
 ```bash
-deckrender deck.pptx --profile web --image-format png
+deckrender deck.pptx --engine local --profile web --image-format png
 # webp from the profile, png from the flag → png wins
 ```
 
 ## Profile defaults bend, explicit flags do not
 
-Not every option applies to every route. `--pages` is meaningless for HTML, which renders to a single image.
+The following examples describe cloud HTML rendering, which produces a single image. Cloud is the default engine. Only use these examples with permission to upload the page and consume quota.
 
 If you type it, that is an error worth surfacing:
 
 ```bash
-$ deckrender page.html --page 1
+$ deckrender page.html --engine cloud --page 1
 Error: --pages is not supported for .html input, which renders to a single image.
   The backend task convertor.html2png produces one full-page image.
 ```
@@ -46,7 +46,7 @@ Error: --pages is not supported for .html input, which renders to a single image
 If it came from a profile, DeckRender drops it and carries on:
 
 ```bash
-$ deckrender page.html --profile thumbnail -o thumb.jpg
+$ deckrender page.html --engine cloud --profile thumbnail -o thumb.jpg
 Warning: Ignoring --pages from profile/config: --pages is not supported for .html input...
 Warning: Ignoring --image-format from profile/config: --image-format jpg is not supported...
 thumb.jpg

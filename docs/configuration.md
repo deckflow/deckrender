@@ -2,10 +2,10 @@
 
 ## Authentication is optional
 
-DeckRender renders without any credentials. Guest mode covers casual use; log in for higher quotas and private workspaces.
+Cloud is the default engine. It may upload files and consume credits. Local rendering requires no credentials. Guest mode covers casual use; log in for higher quotas and private workspaces.
 
 ```bash
-deckrender deck.pptx        # works immediately, no setup
+deckrender formats --engine cloud   # inspect routes without submitting a file
 deckrender auth login       # opt in when you need more
 ```
 
@@ -89,8 +89,8 @@ Preferences you do not want to retype go in `~/.deckrender/config.json`, kept se
 ```bash
 deckrender config set engine local
 deckrender config set deck2html-path /opt/deckflow/deck2html
-deckrender config set profile web
-deckrender config set image-format webp
+deckrender config set profile presentation
+deckrender config set image-format png
 deckrender config set width 2560
 deckrender config unset width
 ```
@@ -115,15 +115,14 @@ profile defaults  <  ~/.deckrender/config.json  <  command-line flags
 
 Engine selection additionally reads `DECKRENDER_ENGINE`, with precedence `--engine > environment > config > cloud`. Local executable overrides use `DECKRENDER_DECK2HTML_PATH` (or the former `DECKRENDER_OFFICE2HTML_PATH`) and `DECKRENDER_CHROMIUM_EXECUTABLE_PATH`; see [engines.md](engines.md).
 
-A stored default that a particular route cannot honour is dropped with a warning, not an error — only a flag you typed produces `unsupported_option`. So `config set image-format webp` will not break `deckrender notes.md`.
+A stored default that a particular route cannot honour is dropped with a warning, not an error — only a flag you typed produces `unsupported_option`. So `config set image-format webp` will not break an otherwise supported PNG-only route.
 
 ## CI, Docker, and agents
 
-Use the environment; nothing is written to disk:
+Set the engine explicitly for local jobs. Use a fresh destination for rendered artifacts.
 
 ```bash
-export DECKFLOW_API_KEY=sk-...
-deckrender deck.pptx --json --quiet
+deckrender deck.pptx --engine local -o frames/ --json
 ```
 
 Redirect config to a scratch directory when you need isolation:

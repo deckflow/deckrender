@@ -36,6 +36,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const options = parseArgs(process.argv.slice(2));
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
+assert.equal(manifest.name, CLI_NAME, 'The root package must be the DeckRender CLI.');
 const { VERSION } = await import(path.join(root, 'dist', 'index.js'));
 assert.equal(VERSION, manifest.version, 'dist/ is stale: run `pnpm build` first.');
 
@@ -45,9 +46,7 @@ const common = {
   engines: manifest.engines,
   license: manifest.license,
   repository: manifest.repository,
-  homepage: manifest.homepage,
   bugs: manifest.bugs,
-  keywords: manifest.keywords,
   publishConfig: { access: 'public', registry: 'https://registry.npmjs.org/' },
 };
 
@@ -56,6 +55,8 @@ const packages = {
     manifest: {
       name: CLI_NAME,
       description: manifest.description,
+      homepage: manifest.homepage,
+      keywords: manifest.keywords,
       ...common,
       main: manifest.main,
       types: manifest.types,
@@ -72,7 +73,19 @@ const packages = {
     manifest: {
       name: SDK_NAME,
       description:
-        'TypeScript SDK for DeckRender: render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video.',
+        'TypeScript SDK for rendering documents to images, PDF or video. Node.js supports local and cloud engines. Browsers use the cloud.',
+      homepage: 'https://docs.deckflow.com/deckrender/sdk/node',
+      keywords: [
+        'deckrender',
+        'deckflow',
+        'sdk',
+        'typescript',
+        'nodejs',
+        'browser',
+        'document-rendering',
+        'pdf',
+        'thumbnails',
+      ],
       ...common,
       main: manifest.main,
       types: manifest.types,

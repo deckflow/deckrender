@@ -1,7 +1,7 @@
 {
   "name": "deckrender",
   "version": "0.5.1",
-  "description": "Render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video. One command, predictable output.",
+  "description": "Render documents and web pages to images, PDF or video. The CLI uses the cloud by default. Choose --engine local for supported routes.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -50,23 +50,22 @@
     "check": "pnpm verify:deck2html && pnpm typecheck && pnpm lint && pnpm test:unit && pnpm test:integration && pnpm build && pnpm test:consumer && pnpm test:browser"
   },
   "keywords": [
-    "cli",
-    "render",
+    "deckrender",
     "deckflow",
+    "cli",
     "pptx",
     "pdf",
-    "keynote",
-    "docx",
-    "screenshot",
-    "thumbnail",
-    "document-conversion"
+    "document-rendering",
+    "thumbnails",
+    "png",
+    "video"
   ],
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/deckflow/deckrender.git"
   },
-  "homepage": "https://github.com/deckflow/deckrender#readme",
+  "homepage": "https://docs.deckflow.com/deckrender/quick-start",
   "bugs": {
     "url": "https://github.com/deckflow/deckrender/issues"
   },

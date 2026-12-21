@@ -5,6 +5,10 @@ browser; document conversion runs in the DeckFlow cloud. The existing package
 root remains the Node.js API. No Node polyfills or `@types/node` are needed by
 browser consumers.
 
+Confirm that the user permits upload and potential cloud usage charges before starting a conversion.
+For local rendering, use the [Node.js SDK](https://docs.deckflow.com/deckrender/sdk/node) with
+`engine: 'local'`. See also the [browser guide](https://docs.deckflow.com/deckrender/sdk/browser).
+
 This entry requires a modern browser in a secure context (HTTPS or localhost).
 Importing it during SSR is safe, but call its browser rendering API on the client.
 It is framework-independent: React, Vue, and other frameworks use the same API.
@@ -23,9 +27,9 @@ To test a development checkout from another project:
 ```sh
 # In the DeckRender repository:
 pnpm build
-pnpm pack
+node scripts/pack-packages.mjs --only @deckrender/sdk
 
-# In your frontend project, install the .tgz path printed by pnpm pack:
+# In your frontend project, install the SDK tarball printed above:
 npm install --omit=optional /absolute/path/to/generated-package.tgz
 ```
 

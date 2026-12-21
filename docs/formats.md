@@ -96,8 +96,8 @@ A chained route uploads each intermediate too: `.docx → image` runs `convertor
 `--json` reports which engine ran, so this is checkable rather than something to take on faith:
 
 ```bash
-$ deckrender deck.pptx -o out/ --json | jq -r .engine
-cloud
+$ deckrender deck.pptx --engine local -o out/ --json | jq -r .engine
+local
 ```
 
 `local` and `passthrough` mean document bytes were not uploaded to DeckFlow. `cloud` means they were. An explicit local selection never falls back; only `auto` may select cloud, with a warning. See [engines.md](engines.md) for setup, network boundaries and fidelity caveats.

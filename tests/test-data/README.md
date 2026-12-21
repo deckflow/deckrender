@@ -4,8 +4,9 @@
 output format and diffs the result against the matrix in
 [`docs/formats.md`](../../docs/formats.md).
 
-The documents themselves are **not** in the repository — they are large, and the
-ones that exercise the matrix well tend to be real work files. Bring your own.
+Live conformance tests upload fixtures to DeckFlow and may consume credits.
+Use synthetic files approved for cloud testing. Keep private documents out of
+this directory. For local-only checks use `DECKRENDER_LOCAL_E2E=1 pnpm test:local`.
 
 ## What to put here
 

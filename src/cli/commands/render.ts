@@ -83,18 +83,17 @@ export function registerRenderCommand(program: Command): void {
     .addHelpText(
       'after',
       `
-Examples:
-  $ deckrender deck.pptx                          # -> deck/001.png, 002.png, ...
-  $ deckrender deck.pptx -o deck.pdf
-  $ deckrender deck.pptx -o deck.mp4
-  $ deckrender report.pdf --pages 1-5 --width 2560
-  $ deckrender page.html -o shot.png
-  $ deckrender https://example.com -o shot.png
-  $ cat page.html | deckrender - --from html -o shot.png
-  $ deckrender deck.pptx --profile web -o frames/
-  $ deckrender deck.pptx --json | jq -r '.outputs[0].file'
+Cloud is the default unless configured otherwise. Cloud rendering can upload files.
+Use --engine local to prevent cloud fallback. URLs and HTML assets may access the network.
 
-Run 'deckrender formats' for the full input/output matrix.`
+Examples:
+  $ deckrender formats --engine local
+  $ deckrender deck.pptx --engine local -o frames/
+  $ deckrender deck.pptx --engine local -o deck.pdf
+  $ deckrender report.pdf --engine local --page 1 --width 640 -o thumb.png --json
+  $ cat page.html | deckrender - --from html --engine local -o shot.png
+
+Run 'deckrender formats --engine cloud' for cloud routes including video.`
     )
     .action(async (input: string | undefined, options: RenderCliOptions) => {
       const mode: OutputMode = {

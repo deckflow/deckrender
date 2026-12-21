@@ -7,6 +7,8 @@ deckrender <command> [options]
 
 `<input>` is a file path, an `http(s)` URL, or `-` for stdin. One input per invocation.
 
+Cloud rendering is the default. It can upload documents and use credits. For local-only jobs, pass `--engine local` on every invocation. Check the [engine guide](https://docs.deckflow.com/deckrender/engines) before choosing a route.
+
 ## Render options
 
 | Flag                   | Description                                       | Default                        |
@@ -39,14 +41,14 @@ Not every flag applies to every route — `--width` on Keynote input, for exampl
 ## Input forms
 
 ```bash
-deckrender deck.pptx                          # local file
-deckrender https://example.com/page.html      # URL
-cat page.html | deckrender - --from html      # stdin
+deckrender deck.pptx --engine local                          # local file
+deckrender https://example.com/page.html --engine local      # URL
+cat page.html | deckrender - --engine local --from html      # stdin
 ```
 
 Stdin has no filename to infer from, so `--from` is required.
 
-A URL is fetched locally and given a `<base href>` so relative assets resolve. The resulting HTML is uploaded as the cloud task's source file. Scripts still run — the page is rendered in a real browser.
+A URL is fetched locally and given a `<base href>` so relative assets resolve. With the cloud engine, the resulting HTML is uploaded as the task's source file. Local rendering can still load external assets. Scripts still run — the page is rendered in a real browser.
 
 ## Choosing the output format
 
@@ -104,15 +106,15 @@ An explicit `--width`, `--scale` or `--image-format` overrides the preset.
 ## Page selection
 
 ```bash
-deckrender report.pdf --pages 1-5
-deckrender report.pdf --pages 1,3,5-7
-deckrender deck.pptx --page 3
+deckrender report.pdf --engine local --pages 1-5
+deckrender report.pdf --engine local --pages 1,3,5-7
+deckrender deck.pptx --engine local --page 3
 ```
 
 Pages are 1-based, capped at 100000, and ranges are inclusive. Requesting a page past the end of
 the document is an error.
 
-On cloud routes, `--pages` filters at download time — the backend still renders every page. On local PPTX/PDF image routes, only selected pages are captured/rasterized, so it also saves compute. It does not apply to single-file output (pdf, video) or to HTML and Markdown.
+On cloud routes, `--pages` filters at download time — the backend still renders every page. On local PPTX/PDF image routes, only selected pages are captured/rasterized, so it also saves compute. It does not apply to single-file output (PDF or video), cloud HTML or Markdown.
 
 For webp output the filter is applied before conversion, so narrowing the range also narrows the work.
 
@@ -159,16 +161,14 @@ Prints the input/output matrix. Use `--engine local|cloud|auto`. `--json` includ
 ## Examples
 
 ```bash
-deckrender deck.pptx
 deckrender deck.pptx --engine local -o frames/
-deckrender deck.pptx -o deck.pdf
-deckrender deck.pptx -o deck.mp4
-deckrender deck.pptx --profile web -o frames/
-deckrender deck.pptx --pages 1-5 --image-format webp -o frames.zip
-deckrender report.pdf --page 1 --width 640 -o thumb.png
-deckrender page.html -o shot.png
-deckrender https://example.com -o shot.png
-cat page.html | deckrender - --from html -o shot.png
-deckrender deck.pptx --json | jq -r '.outputs[].file'
-deckrender deck.pptx --json | jq -r '.route | join(" -> ")'
+deckrender deck.pptx --engine local -o deck.pdf
+deckrender deck.pptx --engine local --profile presentation -o frames/
+deckrender deck.pptx --engine local --pages 1-5 --image-format png -o frames.zip
+deckrender report.pdf --engine local --page 1 --width 640 -o thumb.png
+deckrender page.html --engine local -o shot.png
+deckrender https://example.com --engine local -o shot.png
+cat page.html | deckrender - --engine local --from html -o shot.png
+deckrender deck.pptx --engine local --json | jq -r '.outputs[].file'
+deckrender deck.pptx --engine local --json | jq -r '.route | join(" -> ")'
 ```

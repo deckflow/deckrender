@@ -4,7 +4,7 @@
  * Render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video.
  *
  *   import { render } from '@deckrender/sdk';
- *   await render({ input: 'deck.pptx', format: 'image', pages: '1-10', out: 'frames/' });
+ *   await render({ input: 'deck.pptx', engine: 'local', format: 'image', pages: '1-10', out: 'frames/' });
  */
 
 export {

@@ -66,5 +66,11 @@ jobs:
         if: matrix.node == 20
         run: pnpm test:browser:e2e
 
+      - name: Verify CLI and SDK archives, README examples and agent skill
+        if: matrix.node == 20
+        run: |
+          node scripts/pack-packages.mjs --pack-destination "$RUNNER_TEMP/packages"
+          node scripts/verify-distribution.mjs "$RUNNER_TEMP/packages"
+
       - name: Verify the version constant matches package.json
         run: node scripts/sync-version.mjs --check

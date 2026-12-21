@@ -25,8 +25,10 @@ Errors go to stderr. Scripts should branch on the exit code first and parse the 
 
 ## JSON form
 
+This unsupported cloud route fails before submission. Supported cloud jobs can upload files and consume quota. For private work, specify `--engine local`.
+
 ```bash
-$ deckrender report.docx --format video --json
+$ deckrender report.docx --engine cloud --format video --json
 ```
 
 ```json
@@ -176,11 +178,9 @@ timeout rather than the document.
 
 DeckRender does **not** retry a failed conversion: the backend has already spent
 the work, and a second attempt would spend it again on what might be a genuine
-failure. Retry it yourself when the message carries no detail:
-
-```bash
-deckrender deck.key --format pdf -o deck.pdf || deckrender deck.key --format pdf -o deck.pdf
-```
+failure. Check the task status before deciding whether to retry. A second cloud
+conversion can upload the file again and consume more credits. Confirm permission
+before starting another job.
 
 `scripts/conformance.mjs` retries once and labels the result flaky, so the
 project's own matrix check tolerates this without hiding it.

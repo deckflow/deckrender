@@ -1,135 +1,44 @@
-# Quick Start
+# Quick start
+
+[Online guide](https://docs.deckflow.com/deckrender/quick-start) · [CLI reference](https://docs.deckflow.com/deckrender/cli) · [Node.js SDK](https://docs.deckflow.com/deckrender/sdk/node)
+
+**Cloud is the default engine.** Cloud conversions can upload documents and intermediates and consume quota. Automatic mode can fall back to cloud. The following examples use `--engine local` to prevent uploads to DeckFlow. Local HTML may still load URLs referenced in the document.
 
 ## Install
 
-```bash
-npx -y deckrender@latest deck.pptx
-```
+Use Node.js 18+ and Chrome or Chromium. Keep optional dependencies enabled. npm installs the platform-specific converter used for local PPTX files through `@deckflow/deck2html`. Missing dependencies are never downloaded at render time.
 
-Or install it on your PATH:
-
-```bash
+```sh
 npm install -g deckrender
 deckrender --version
+deckrender --help
+deckrender formats --engine local --json
 ```
 
-Requires Node.js 18 or newer. No credentials needed to start.
+## Render a self-contained page
 
-The compatible default is cloud guest mode. For Community rendering on your machine, install/configure Chrome, then select local. The optional `@deckflow/deck2html` entry package installs the matching platform runtime:
+In a new directory, run this command without signing in.
 
-```bash
-deckrender config set engine local
-deckrender deck.pptx -o frames/
+```sh
+printf '%s\n' '<!doctype html><title>Preview</title><h1>DeckRender</h1>' | deckrender - --from html --engine local --format image -o preview.png --json
 ```
 
-For a smaller cloud-only install, use `npm install -g --omit=optional deckrender`. Enable local rendering later with `npm install -g --include=optional deckrender`; only the current OS/CPU binary is installed. No binaries are downloaded during rendering.
+Open `preview.png`. It should show the heading “DeckRender”. Expect a zero exit status, `ok: true`, `engine: "local"` and one output with `page: 1` and a positive byte count. The `--from html` option identifies stdin.
 
-See [engines.md](engines.md) for dependency resolution and privacy details.
+## Preview slides or PDF pages
 
-## Render a deck
+Use one of your own documents and choose a new destination. Page numbers start at 1. Single-page previews can use a filename. Use a directory for a range.
 
-```bash
-$ deckrender presentation.pptx
-presentation
+```sh
+deckrender report.pdf --engine local --format image --image-format png --page 1 --width 640 -o thumb.png --json
+deckrender slides.pptx --engine local --format image --image-format png --pages 1-3 --width 1280 -o frames/ --json
+deckrender slides.pptx --engine local --format pdf -o slides.pdf
 ```
 
-```
-presentation/
-├── 001.png
-├── 002.png
-└── 003.png
-```
+Check `outputs[].file` for the paths actually written. Some native charts may appear as placeholders without a deck2html license. For repeatable checks see the [preview skill](../skills/deckrender-preview-pages/SKILL.md).
 
-With no `-o`, DeckRender writes a directory named after the input.
+## Troubleshooting
 
-## Pick a format
+A nonzero exit indicates a failed command. Check the [error code and hint](errors.md). If a dependency is missing, check [engine setup](engines.md) and reinstall with `npm install -g --include=optional deckrender` as needed. For unsupported input, stop or export a PDF locally first. Use cloud rendering only with permission to upload and incur any costs.
 
-The output extension is enough:
-
-```bash
-deckrender deck.pptx -o deck.pdf
-deckrender deck.pptx -o deck.mp4
-deckrender deck.pptx -o slide.png
-```
-
-Or say it explicitly:
-
-```bash
-deckrender deck.pptx --format pdf -o out/report.pdf
-```
-
-## Control size and pages
-
-```bash
-deckrender report.pdf --pages 1-5 --width 2560 -o pages/
-deckrender report.pdf --page 1 --width 640 -o thumb.png
-```
-
-On cloud routes `--pages` filters downloads after rendering. On local PPTX/PDF image routes only the selected pages are captured, so it also saves compute.
-
-## Other inputs
-
-```bash
-deckrender page.html -o shot.png
-deckrender https://example.com -o shot.png
-cat page.html | deckrender - --from html -o shot.png
-deckrender notes.md -o notes.png
-```
-
-Stdin has no filename to infer from, so `--from` is required there.
-
-## Use a profile
-
-Profiles are named bundles of flags:
-
-```bash
-deckrender deck.pptx --profile web -o frames/
-```
-
-`web` means `--format image --image-format webp --width 1920 --quality medium`. See [profiles.md](profiles.md).
-
-## Script it
-
-```bash
-$ deckrender deck.pptx --json
-{
-  "ok": true,
-  "input": "deck.pptx",
-  "format": "image",
-  "engine": "cloud",
-  "route": ["convertor.ppt2image"],
-  "pages": 3,
-  "outputs": [
-    { "page": 1, "file": "deck/001.png", "width": 1920, "height": 1080, "bytes": 184320 }
-  ],
-  "durationMs": 8123
-}
-```
-
-stdout carries only the JSON; progress and warnings go to stderr, so pipelines stay clean:
-
-```bash
-FIRST=$(deckrender deck.pptx --json | jq -r '.outputs[0].file')
-```
-
-Branch on the exit code: `0` success, `1` render failure, `2` usage, `3` auth. See [errors.md](errors.md).
-
-## Log in (optional)
-
-```bash
-deckrender auth login
-deckrender auth status
-```
-
-The token is stored in `~/.deckflow/credentials` and shared with every DeckFlow CLI — DeckHTML included. If your machine already has `DECKHTML_API_KEY` set, or you have run `deckops login`, DeckRender already uses it.
-
-```bash
-deckrender config list    # shows every value and where it came from
-```
-
-## Next
-
-- [CLI reference](cli.md) — every command and flag
-- [Formats](formats.md) — what converts to what, and which flags each route accepts
-- [Engines](engines.md) — Community/local and cloud setup and boundaries
-- [Configuration](configuration.md) — credentials and render defaults
+See [formats](formats.md), [profiles](profiles.md) and [configuration](configuration.md) for other options.

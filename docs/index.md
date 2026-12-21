@@ -2,10 +2,12 @@
 
 > Render PPTX, PDF, DOCX, Keynote, HTML and Markdown into images, PDF or video.
 
+The default engine is cloud. It may upload files and consume credits. For local previews follow the [quick start](https://docs.deckflow.com/deckrender/quick-start) or [preview skill](../skills/deckrender-preview-pages/SKILL.md).
+
 ```bash
-deckrender deck.pptx -o deck.png
-deckrender deck.pptx -o deck.pdf
-deckrender deck.pptx -o deck.mp4
+deckrender formats --engine local
+deckrender deck.pptx --engine local --page 1 -o thumb.png --json
+deckrender deck.pptx --engine local -o deck.pdf
 ```
 
 DeckRender is a pure render engine: document in, pixels out. It does not parse content, extract text, or edit files — those belong to other DeckFlow tools.
