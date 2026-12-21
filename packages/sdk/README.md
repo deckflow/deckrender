@@ -46,7 +46,13 @@ import { createRenderer } from '@deckrender/sdk';
 const renderer = createRenderer({
   onWarning: (message) => console.warn(message),
 });
-await renderer.render({ input: 'slides.pptx', engine: 'local', format: 'image', pages: '1-3', out: 'frames/' });
+await renderer.render({
+  input: 'slides.pptx',
+  engine: 'local',
+  format: 'image',
+  pages: '1-3',
+  out: 'frames/',
+});
 ```
 
 `engine: 'local'` renders on your machine and never falls back to the cloud. A format the local engine cannot handle is an error. `engine: 'cloud'` uses the DeckFlow cloud, which supports more formats. See [Render engines](https://github.com/deckflow/deckrender/blob/main/docs/engines.md).
@@ -72,7 +78,7 @@ The browser entry is cloud-only and needs no Node.js polyfills. Use a user token
 
 ## Documentation
 
-- [Node.js guide](https://docs.deckflow.com/deckrender/sdk/node) · [Browser guide](https://docs.deckflow.com/deckrender/sdk/browser)
+- [Node.js example](#render-from-nodejs) · [Browser guide](https://github.com/deckflow/deckrender/blob/main/docs/browser.md)
 - [Local preview skill](https://github.com/deckflow/deckrender/blob/main/skills/deckrender-preview-pages/SKILL.md) · [Install the skill](https://github.com/deckflow/deckrender/tree/main/skills)
 - [Changelog](https://github.com/deckflow/deckrender/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/deckflow/deckrender/issues)
 

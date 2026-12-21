@@ -74,7 +74,7 @@ const packages = {
       name: SDK_NAME,
       description:
         'TypeScript SDK for rendering documents to images, PDF or video. Node.js supports local and cloud engines. Browsers use the cloud.',
-      homepage: 'https://docs.deckflow.com/deckrender/sdk/node',
+      homepage: 'https://github.com/deckflow/deckrender/blob/main/packages/sdk/README.md',
       keywords: [
         'deckrender',
         'deckflow',

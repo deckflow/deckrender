@@ -32,18 +32,18 @@ deckrender slides.pptx --engine local --format image --image-format png --pages 
 deckrender slides.pptx --engine local --format pdf -o slides.pdf
 ```
 
-PPTX conversion uses the optional `@deckflow/deck2html` package and its platform-specific runtime. Objects requiring a deck2html license, such as native charts, may appear as placeholders. See [local setup and limitations](https://docs.deckflow.com/deckrender/engines). For a cloud-only installation, use `npm install -g --omit=optional deckrender`. Reinstall with `--include=optional` to restore local dependencies. Rendering never downloads a missing converter.
+PPTX conversion uses the optional `@deckflow/deck2html` package and its platform-specific runtime. Objects requiring a deck2html license, such as native charts, may appear as placeholders. See [local setup and limitations](https://github.com/deckflow/deckrender/blob/main/docs/engines.md). For a cloud-only installation, use `npm install -g --omit=optional deckrender`. Reinstall with `--include=optional` to restore local dependencies. Rendering never downloads a missing converter.
 
 ## More ways to use DeckRender
 
-| Task | Entry point |
-| --- | --- |
-| Render from a shell or CI | [CLI package](https://www.npmjs.com/package/deckrender) · [CLI reference](https://docs.deckflow.com/deckrender/cli) |
-| Integrate with Node.js | [@deckrender/sdk](https://www.npmjs.com/package/@deckrender/sdk) · [Node.js guide](https://docs.deckflow.com/deckrender/sdk/node) |
-| Convert browser-selected files in the cloud | [Browser SDK](https://docs.deckflow.com/deckrender/sdk/browser) |
+| Task                                              | Entry point                                                                                                                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Render from a shell or CI                         | [CLI package](https://www.npmjs.com/package/deckrender) · [CLI reference](https://github.com/deckflow/deckrender/blob/main/docs/cli.md)                                                    |
+| Integrate with Node.js                            | [@deckrender/sdk](https://www.npmjs.com/package/@deckrender/sdk) · [Node.js guide](https://github.com/deckflow/deckrender/blob/main/packages/sdk/README.md)                                |
+| Convert browser-selected files in the cloud       | [Browser SDK](https://github.com/deckflow/deckrender/blob/main/docs/browser.md)                                                                                                            |
 | Guide an agent through local PDF or PPTX previews | [Preview pages skill](https://github.com/deckflow/deckrender/blob/main/skills/deckrender-preview-pages/SKILL.md) · [Installation](https://github.com/deckflow/deckrender/tree/main/skills) |
 
-[Quick start](https://docs.deckflow.com/deckrender/quick-start) · [Changelog](https://github.com/deckflow/deckrender/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/deckflow/deckrender/issues)
+[Quick start](https://github.com/deckflow/deckrender/blob/main/docs/quickstart.md) · [Changelog](https://github.com/deckflow/deckrender/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/deckflow/deckrender/issues)
 
 ## Supported formats
 
@@ -65,7 +65,7 @@ The table below is the default cloud matrix. Use `deckrender formats --engine lo
 
 Image output supports `png`, `jpg` and `webp` via `--image-format`.
 
-**🕓** means the DeckFlow cloud has no converter for it yet; those report `not_implemented` with a message naming the missing backend task — the full list is under [Coming soon](docs/roadmap.md#coming-soon). Unsupported pairs fail with a clear message rather than producing something approximate.
+**🕓** means the DeckFlow cloud has no converter for it yet; those report `not_implemented` with a message naming the missing backend task — the full list is under [planned cloud support](docs/roadmap.md#cloud-upstream-asks). Unsupported pairs fail with a clear message rather than producing something approximate.
 
 The local matrix currently supports `.pptx → image/pdf`, `.pdf → image/pdf`, and `.html`/URL → image. Local WebP and video are not supported. The two matrices remain independent: choosing `local` never borrows a missing cloud route.
 
@@ -186,11 +186,11 @@ Cloud rendering is performed through [`@deckflow/decktools-sdk`](https://www.npm
 
 ### Where rendering happens
 
-| Engine        | Where rendering runs | What leaves your machine |
-| ------------- | -------------------- | ------------------------ |
-| `local`       | your machine         | URLs and linked HTML resources may contact other sites|
-| `cloud`       | DeckFlow cloud       | source and intermediates |
-| `passthrough` | your machine         | nothing                  |
+| Engine        | Where rendering runs | What leaves your machine                               |
+| ------------- | -------------------- | ------------------------------------------------------ |
+| `local`       | your machine         | URLs and linked HTML resources may contact other sites |
+| `cloud`       | DeckFlow cloud       | source and intermediates                               |
+| `passthrough` | your machine         | nothing                                                |
 
 Local PPTX capture blocks the CDN references emitted by `deck2html` and uses local CSS/system-font fallbacks. URL input still fetches the URL the user requested, and generic HTML may load its own referenced assets; neither path calls the DeckFlow API. `--json` reports the actual `engine` and route so the boundary is auditable.
 

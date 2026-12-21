@@ -39,4 +39,4 @@ deckrender slides.pptx --engine local --format image --image-format png --pages 
 - Inspect the preview if possible. Local PPTX rendering can substitute fonts or show placeholders for charts requiring a deck2html license. Mention visible differences. Never claim pixel fidelity from a successful exit alone.
 - On failure, inspect the JSON error code, message and hint on stderr. For invalid pages, check the range. For a missing browser or converter, report the missing requirement. For denied output access, choose a new authorized destination. Retry locally only after resolving the cause. Report any partial files and leave them intact.
 
-See the [CLI reference](https://docs.deckflow.com/deckrender/cli) and [engine guide](https://docs.deckflow.com/deckrender/engines).
+See the [CLI reference](https://github.com/deckflow/deckrender/blob/main/docs/cli.md) and [engine guide](https://github.com/deckflow/deckrender/blob/main/docs/engines.md).

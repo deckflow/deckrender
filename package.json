@@ -65,7 +65,7 @@
     "type": "git",
     "url": "git+https://github.com/deckflow/deckrender.git"
   },
-  "homepage": "https://docs.deckflow.com/deckrender/quick-start",
+  "homepage": "https://github.com/deckflow/deckrender/blob/main/docs/quickstart.md",
   "bugs": {
     "url": "https://github.com/deckflow/deckrender/issues"
   },

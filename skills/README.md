@@ -1,7 +1,7 @@
 # DeckRender skills
 
-| Task | Input | Result |
-| --- | --- | --- |
+| Task                                                          | Input                                       | Result                                                       |
+| ------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------ |
 | [deckrender-preview-pages](deckrender-preview-pages/SKILL.md) | A local PDF or PPTX file and page selection | Local PNG previews with verified page numbers and file paths |
 
 ## Install
@@ -19,4 +19,4 @@ For other hosts, copy the `deckrender-preview-pages` directory to the host's ski
 
 > Create a 640 px preview of page 1 of report.pdf in a new file. Keep the document local and tell me where the PNG was written.
 
-The skill always selects `--engine local`. The CLI defaults to cloud rendering, and `auto` can upload documents. If local rendering is unavailable, stop and report the limitation. See the [engine guide](https://docs.deckflow.com/deckrender/engines) and [quick start](https://docs.deckflow.com/deckrender/quick-start).
+The skill always selects `--engine local`. The CLI defaults to cloud rendering, and `auto` can upload documents. If local rendering is unavailable, stop and report the limitation. See the [engine guide](https://github.com/deckflow/deckrender/blob/main/docs/engines.md) and [quick start](https://github.com/deckflow/deckrender/blob/main/docs/quickstart.md).
